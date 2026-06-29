@@ -1,0 +1,5989 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================================
+   Digital Numbers — the 7-segment LCD font from the Figma design
+   (by Stephan Ahlf, SIL Open Font License 1.1 — commercial use OK).
+   Bundled locally under public/fonts/ (licence: DigitalNumbers-OFL.txt).
+   Used for the countdown digit boxes on the prelaunch + homepage.
+   ============================================================ */
+@font-face {
+  font-family: "Digital Numbers";
+  src:
+    url("/fonts/DigitalNumbers-Regular.woff2") format("woff2"),
+    url("/fonts/DigitalNumbers-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ============================================================
+   Prelaunch countdown page — component styles
+   Values sourced from MoMorph screen 8PJQswPZmU (fileKey 9ypp4enmFmdK3YAFJLIu6C)
+   ============================================================ */
+
+/* Full-screen wrapper with background image (node 2268:35129)
+   Background color #00101A from root frame node 2268:35127 */
+.countdown-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #00101A;
+  background-image: url("/prelaunch-bg.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: top center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Gradient overlay (node 2268:35130):
+   linear-gradient(18deg, #00101A 15.48%, rgba(0,18,29,0.46) 52.13%, rgba(0,19,32,0) 63.41%) */
+.countdown-screen__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    18deg,
+    #00101a 15.48%,
+    rgba(0, 18, 29, 0.46) 52.13%,
+    rgba(0, 19, 32, 0) 63.41%
+  );
+  pointer-events: none;
+}
+
+/* Centered content container (node 2268:35136) */
+.countdown-screen__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px; /* gap between title and units row — node 2268:35135 gap:24px */
+}
+
+/* Title text (node 2268:35137):
+   Montserrat 700 36px/48px #FFFFFF center */
+.countdown-screen__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 48px;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0px;
+}
+
+/* Three units row (node 2268:35138): gap 60px, row */
+.countdown-screen__units {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 60px;
+}
+
+/* Single unit column: digit row + label (nodes 2268:35139 / 35144 / 35149)
+   Column gap between digits row and label: 21px */
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 21px;
+  width: 175px;
+}
+
+/* Two digit boxes row (node 2268:35140): gap 21px */
+.countdown-unit__digits {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 21px;
+}
+
+/* Unit label: DAYS / HOURS / MINUTES (nodes 2268:35143 / 35148 / 35153)
+   Montserrat 700 36px/48px #FFFFFF */
+.countdown-unit__label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 48px;
+  color: #ffffff;
+  letter-spacing: 0px;
+}
+
+/* Single LED digit box (node I2268:35141;186:2616 etc.)
+   Size: 77×123px  border-radius: 12px
+   Border: 0.75px solid #FFEA9E  opacity: 0.5 on the box bg
+   Background gradient: linear-gradient(180deg, #FFF 0%, rgba(255,255,255,0.10) 100%)
+   Backdrop blur: 24.96px */
+.digit-box {
+  position: relative;
+  width: 77px;
+  height: 123px;
+  border-radius: 12px;
+  border: 0.75px solid #ffea9e;
+  /* Semi-transparent glassmorphism background */
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(24.96px);
+  -webkit-backdrop-filter: blur(24.96px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Lit digit — centered within the digit box by the parent flex container */
+.digit-box__lit {
+  font-family: "Digital Numbers", monospace;
+  font-weight: 400;
+  font-size: 73.73px; /* matches Figma: 73.72799682617188px (node I2268:35141;186:2617) */
+  line-height: 1;
+  color: #ffffff; /* node I2268:35141;186:2617 backgroundColor: rgba(255,255,255,1) */
+  user-select: none;
+  padding-left: 4px;
+}
+
+/* ============================================================
+   Responsive — countdown page
+   Design artboard: 1512px. Scale gracefully at narrower widths.
+   ============================================================ */
+@media (max-width: 1024px) {
+  .countdown-screen__title {
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  .countdown-screen__units {
+    gap: 32px;
+  }
+
+  .countdown-unit {
+    width: auto;
+    gap: 14px;
+  }
+
+  .countdown-unit__label {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .digit-box {
+    width: 60px;
+    height: 96px;
+  }
+
+  .digit-box__lit {
+    font-size: 57px;
+  }
+
+  .countdown-unit__digits {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .countdown-screen__title {
+    font-size: 20px;
+    line-height: 28px;
+    padding: 0 16px;
+  }
+
+  .countdown-screen__units {
+    gap: 20px;
+  }
+
+  .countdown-unit {
+    gap: 10px;
+  }
+
+  .countdown-unit__label {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .digit-box {
+    width: 44px;
+    height: 70px;
+    border-radius: 8px;
+  }
+
+  .digit-box__lit {
+    font-size: 42px;
+    padding-left: 2px;
+  }
+
+  .countdown-unit__digits {
+    gap: 10px;
+  }
+}
+
+/* ============================================================
+   Login page — component styles
+   Values sourced from MoMorph screen GzbNeVGJHz (fileKey 9ypp4enmFmdK3YAFJLIu6C)
+   Design artboard: 1440×1024px
+   ============================================================ */
+
+/* Full-screen wrapper — root frame node 662:14387
+   Base background color #00101A (darkest corner of the artwork) */
+.login-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #00101a;
+  overflow: hidden;
+}
+
+/* Background image container — fills viewport behind all overlays */
+.login-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Side gradient overlay — node 662:14392 Rectangle 57
+   linear-gradient(90deg, #00101A 0%, #00101A 25.41%, rgba(0,16,26,0) 100%)
+   Creates the dark left panel effect over the background artwork */
+.login-overlay-side {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    #00101a 0%,
+    #00101a 25.41%,
+    rgba(0, 16, 26, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* Bottom gradient overlay — node 662:14390 Cover
+   linear-gradient(0deg, #00101A 22.48%, rgba(0,19,32,0) 51.74%)
+   Creates the dark bottom fade */
+.login-overlay-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    0deg,
+    #00101a 22.48%,
+    rgba(0, 19, 32, 0) 51.74%
+  );
+  pointer-events: none;
+}
+
+/* Header — node 662:14391 mms_A_Header
+   width:1440px  height:80px  padding:12px 144px
+   background: rgba(11,15,18,0.8)  position:absolute (top:0) */
+.login-header {
+  height: 80px;
+  padding: 12px 144px;
+  background-color: rgba(11, 15, 18, 0.8);
+  z-index: 20;
+}
+
+/* Main hero section — node 662:14393 mms_B_Bìa
+   padding:96px 144px  align-items:flex-start  column  gap:120px
+   Vertically fills from below header (80px) to above footer (~91px) */
+.login-hero {
+  padding: 96px 144px;
+  min-height: 100vh;
+  align-items: flex-start;
+}
+
+/* Inner content column — node 662:14394 Frame 487
+   max-width:1152px  gap:80px  flex-col  justify-content:center */
+.login-hero__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  max-width: 1152px;
+  width: 100%;
+  justify-content: center;
+  min-height: calc(100vh - 96px - 96px);
+}
+
+/* Key visual container — node 662:14395 mms_B.1_Key Visual
+   gap:24px  height:200px */
+.login-hero__keyvisual {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 200px;
+}
+
+/* Root Further logo — node 2939:9548
+   width:451px  height:200px  aspect-ratio:115/51 */
+.login-hero__root-further-logo {
+  width: 451px;
+  height: 200px;
+  aspect-ratio: 115 / 51;
+  object-fit: contain;
+}
+
+/* Content frame — node 662:14755 Frame 550
+   width:496px  padding-left:16px  gap:24px  flex-col */
+.login-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 496px;
+  padding-left: 16px;
+}
+
+/* Welcome text — node 662:14753 mms_B.2_content
+   Montserrat 700 20px/40px  #FFFFFF  letter-spacing:0.5px  width:480px */
+.login-hero__welcome-text {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 40px;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  max-width: 480px;
+}
+
+/* Login button frame — node 662:14425 mms_B.3_Login
+   width:305px  height:60px  gap:40px */
+.login-hero__login-frame {
+  width: 305px;
+  height: 60px;
+}
+
+/* Google sign-in button — node 662:14426 Button-IC About
+   305×60px  padding:16px 24px  border-radius:8px  bg:#FFEA9E
+   gap:8px  align-items:center */
+.login-google-btn {
+  transition:
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+/* Keyboard focus ring — WCAG 2.4.7 (cream outline, on-brand against dark bg) */
+.login-google-btn:focus-visible {
+  outline: 2px solid #ffea9e;
+  outline-offset: 3px;
+}
+
+/* Hover elevation — test case c18649fa */
+.login-google-btn:not(:disabled):hover {
+  box-shadow:
+    0 4px 16px rgba(255, 234, 158, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.login-google-btn:not(:disabled):active {
+  box-shadow:
+    0 1px 4px rgba(255, 234, 158, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.2);
+  transform: translateY(1px);
+}
+
+/* Spinner animation — test 37eae882 (shown while loading/disabled) */
+.login-google-btn__spinner {
+  animation: login-spin 0.8s linear infinite;
+}
+
+@keyframes login-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Footer — node 662:14447 mms_D_Footer
+   padding:40px 90px  border-top:1px solid #2E3940
+   display:flex  align-items:center  justify-content:space-between */
+.login-footer {
+  padding: 40px 90px;
+  border-top: 1px solid #2e3940;
+  z-index: 20;
+}
+
+/* Copyright text — node I662:14447;342:1413
+   Montserrat (Alternates) 700 16px/24px  #FFFFFF  text-align:center */
+.login-footer__copyright {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #ffffff;
+}
+
+/* Spacer matches design's space-between layout (copyright is visually centered) */
+.login-footer__spacer {
+  display: block;
+  width: 1px;
+}
+
+/* Language switcher button — node I662:14391;186:1696;186:1821
+   108×56px  padding:16px  border-radius:4px  gap:2px
+   No background in default state; hover adds subtle overlay */
+.login-lang-btn {
+  background: transparent;
+  border: none;
+  transition: background-color 150ms ease;
+}
+
+.login-lang-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Dropdown — appears below the button */
+.login-lang-dropdown {
+  background-color: rgba(11, 15, 18, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  min-width: 108px;
+}
+
+/* Dropdown option */
+.login-lang-option {
+  transition: background-color 150ms ease;
+}
+
+.login-lang-option:hover,
+.login-lang-option:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+  outline: none;
+}
+
+/* Visible keyboard focus ring (WCAG 2.4.7) without showing it on pointer focus */
+.login-lang-option:focus-visible {
+  outline: 2px solid rgba(255, 234, 158, 0.8);
+  outline-offset: -2px;
+}
+
+/* ============================================================
+   Responsive — login page
+   Design artboard: 1440px. Scale gracefully at narrower widths.
+   ============================================================ */
+
+@media (max-width: 1280px) {
+  .login-header {
+    padding: 12px 80px;
+  }
+
+  .login-hero {
+    padding: 96px 80px;
+  }
+
+  .login-footer {
+    padding: 32px 80px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .login-header {
+    padding: 12px 40px;
+  }
+
+  .login-hero {
+    padding: 96px 40px;
+  }
+
+  .login-hero__root-further-logo {
+    width: 320px;
+    height: auto;
+  }
+
+  .login-footer {
+    padding: 24px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .login-header {
+    padding: 12px 24px;
+  }
+
+  .login-hero {
+    padding: 80px 24px 80px;
+  }
+
+  .login-hero__inner {
+    gap: 48px;
+    min-height: calc(100vh - 80px - 80px);
+  }
+
+  .login-hero__keyvisual {
+    height: auto;
+  }
+
+  .login-hero__root-further-logo {
+    width: 260px;
+    height: auto;
+  }
+
+  .login-hero__welcome-text {
+    font-size: 16px;
+    line-height: 32px;
+  }
+
+  .login-hero__content {
+    max-width: 100%;
+    padding-left: 0;
+  }
+
+  .login-footer {
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-hero__root-further-logo {
+    width: 200px;
+    height: auto;
+  }
+
+  .login-hero__welcome-text {
+    font-size: 14px;
+    line-height: 28px;
+  }
+
+  .login-google-btn {
+    width: 100% !important;
+    max-width: 305px;
+  }
+}
+
+/* ============================================================
+   Homepage — header / hero  (Part A)
+   Values sourced from MoMorph screen i87tDx10uM (fileKey 9ypp4enmFmdK3YAFJLIu6C)
+   Design artboard: 1512px.
+   CSS prefixes owned by Part A: .homepage, .home-header*, .home-hero*,
+     .home-countdown*, .home-count-unit*, .home-digit-box*
+   CSS prefixes reserved for Part B: .home-awards*, .home-kudos*,
+     .home-root-further*, .home-footer*, .home-widget*
+   ============================================================ */
+
+/* Page wrapper */
+.homepage {
+  min-height: 100vh;
+  background-color: #00101a;
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------
+   Header — node 2167:9091 (mms_A1_Header)
+   height: 80px  padding: 12px 144px
+   background: rgba(16, 20, 23, 0.8)
+   ------------------------------------------------------- */
+.home-header {
+  width: 100%;
+  height: 80px;
+  background-color: rgba(16, 20, 23, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 50;
+}
+
+.home-header__inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 12px 144px;
+  max-width: 1512px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Left side: logo + nav — node I2167:9091;186:2166 — gap 64px */
+.home-header__left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 64px;
+}
+
+/* Nav links list — node I2167:9091;178:653 — gap 24px */
+.home-header__nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Nav link — Montserrat 700 14px/20px letter-spacing 0.1px */
+.home-header__nav-link {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 16px;
+  border-radius: 4px;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.home-header__nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Selected state — node I2167:9091;186:1579
+   color #FFEA9E + glow shadow + border-bottom 1px solid #FFEA9E */
+.home-header__nav-link--active {
+  color: #ffea9e;
+  text-shadow:
+    0 4px 4px rgba(0, 0, 0, 0.25),
+    0 0 6px #fae287;
+  border-bottom: 1px solid #ffea9e;
+  border-radius: 0;
+  padding-bottom: 15px; /* compensate 1px border */
+}
+
+.home-header__nav-link--active:hover {
+  background-color: transparent;
+}
+
+/* Right controls — node I2167:9091;186:1601 — gap 16px */
+.home-header__right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Bell icon button — node I2167:9091;186:2101 — 40×40px */
+.home-header__icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  cursor: default;
+  padding: 10px;
+}
+
+/* User avatar button — node I2167:9091;186:1597
+   40×40px  border: 1px solid #998C5F */
+.home-header__user-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  border: 1px solid #998c5f;
+  background: transparent;
+  cursor: default;
+  padding: 10px;
+}
+
+/* Keep the bell/user glyphs at their intended 24px — Tailwind's preflight
+   (img { max-width: 100% }) otherwise shrinks them to the padded content box. */
+.home-header__icon-btn img,
+.home-header__user-btn img {
+  width: 24px;
+  height: 24px;
+  max-width: none;
+}
+
+/* -------------------------------------------------------
+   Hero section — node 2167:9030 (Bìa)
+   Full section: relative, contains keyvisual BG + overlay + content
+   ------------------------------------------------------- */
+/* Shared key-visual region — wraps the hero + Root Further section so the
+   artwork bleeds across both (node 2167:9028, 1512×1392). The region base is
+   dark; the artwork sits at the top and fades to #00101A via the overlay. */
+.home-keyvisual-region {
+  position: relative;
+  width: 100%;
+  background-color: #00101a;
+}
+
+/* Artwork layer — pinned to the top of the region at its natural display
+   height (1392px), so it covers the hero and bleeds into Root Further's top. */
+.home-keyvisual-region__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1392px;
+  z-index: 0;
+}
+
+/* Dark gradient overlay — node 2167:9029. Stays transparent over the visible
+   artwork (the hero spans ~62% of this layer) and only darkens the lower
+   "blending" portion, fading to solid #00101A where the artwork meets the
+   Root Further section so its text stays readable. */
+.home-keyvisual-region__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1392px;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 16, 26, 0) 0%,
+    rgba(0, 16, 26, 0) 62%,
+    #00101a 100%
+  );
+  pointer-events: none;
+}
+
+.home-hero {
+  position: relative;
+  z-index: 2; /* content above the shared key-visual layers */
+  width: 100%;
+  /* Tall enough for hero content */
+  min-height: 868px; /* 80px header + 88px offset means content starts at y=184 → bottom of CTA y=779 */
+}
+
+/* Content wrapper — node 2167:9031 (Frame 487)
+   1224px wide, centered, padding 96px 144px from parent, gap 40px col */
+.home-hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1224px;
+  width: calc(100% - 288px); /* 144px each side */
+  margin: 0 auto;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+/* Root Further logo container — node 2167:9032 */
+.home-hero__logo-wrap {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Root Further logo — node 2788:12911 — 451×200px */
+.home-hero__root-logo {
+  width: 451px;
+  height: 200px;
+}
+
+/* Countdown + event info block — node 2167:9034 — gap 16px col */
+.home-hero__countdown-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Event info row + livestream — node 2167:9053 (mms_B2) — gap 8px col */
+.home-hero__event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Event info row — node 2167:9054 — gap 60px row */
+.home-hero__event-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 60px;
+}
+
+/* Label+value pair — node 2167:9055 / 9058 */
+.home-hero__event-group {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4px;
+}
+
+/* Label text — node 2167:9056 / 9060
+   Montserrat 700 16px/24px #FFFFFF letter-spacing 0.15px */
+.home-hero__event-label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* Value text — node 2167:9057 / 9059
+   Montserrat 700 24px/32px #FFEA9E */
+.home-hero__event-value {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffea9e;
+}
+
+/* Livestream note — node 2167:9061
+   Montserrat 700 16px/24px #FFFFFF letter-spacing 0.5px */
+.home-hero__livestream {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* CTAs row — node 2167:9062 (mms_B3_Call-To-Action) — gap 40px */
+.home-hero__ctas {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Base CTA button */
+.home-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  text-decoration: none;
+  gap: 8px; /* space between label and arrow icon */
+  transition:
+    box-shadow 200ms ease,
+    opacity 200ms ease,
+    background-color 200ms ease;
+  white-space: nowrap;
+}
+
+/* CTA arrow inherits the button's text colour (dark on primary, white on outline) */
+.home-hero__cta-arrow {
+  flex-shrink: 0;
+}
+
+/* Primary CTA — node 2167:9063 — bg #FFEA9E, 276×60px padding 16px 24px, color #00101A */
+.home-hero__cta--primary {
+  background-color: #ffea9e;
+  color: #00101a;
+  padding: 16px 24px;
+  min-width: 276px;
+  height: 60px;
+}
+
+.home-hero__cta--primary:hover {
+  box-shadow:
+    0 4px 16px rgba(255, 234, 158, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.home-hero__cta--primary:active {
+  box-shadow: none;
+  opacity: 0.9;
+}
+
+/* Outline CTA — node 2167:9064
+   border 1px solid #998C5F  bg rgba(255,234,158,0.10)  color #FFEA9E
+   padding 16px 24px */
+.home-hero__cta--outline {
+  border: 1px solid #998c5f;
+  background-color: rgba(255, 234, 158, 0.1);
+  color: #ffffff;
+  padding: 16px 24px;
+  height: 60px;
+}
+
+.home-hero__cta--outline:hover {
+  background-color: rgba(255, 234, 158, 0.18);
+  border-color: #ffea9e;
+}
+
+.home-hero__cta--outline:active {
+  background-color: rgba(255, 234, 158, 0.08);
+}
+
+/* -------------------------------------------------------
+   Homepage hero countdown — node 2167:9037 (mms_B1.3_Countdown)
+   Homepage-sized variant (SMALLER than prelaunch 77×123).
+   Digit box: 51×82px  border-radius: 8px
+   Digit font: Digital Numbers 49.15px
+   Unit gap: 14px  Unit row gap: 40px
+   ------------------------------------------------------- */
+
+/* Countdown wrapper — flex col, gap 16px (matches node 2167:9035 layout) */
+.home-countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* "Coming soon" label — node 2167:9036
+   Montserrat 700 24px/32px #FFFFFF */
+.home-countdown__label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Three units row — node 2167:9037 — gap 40px row */
+.home-countdown__units {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* Single unit column — node 2167:9038/9043/9048 — gap 14px col, 116×128px */
+.home-count-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 116px;
+}
+
+/* Two digit boxes row — gap 14px */
+.home-count-unit__digits {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+/* Unit label — Montserrat 700 24px/32px #FFFFFF */
+.home-count-unit__label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffffff;
+  letter-spacing: 0px;
+}
+
+/* Homepage digit box — node I2167:9040;186:2616
+   51×82px  border-radius: 8px
+   border: 0.5px solid #FFEA9E  opacity 0.5 on bg
+   background: linear-gradient(180deg, #FFF 0%, rgba(255,255,255,0.10) 100%)
+   backdrop-filter: blur(16.64px) */
+.home-digit-box {
+  position: relative;
+  width: 51px;
+  height: 82px;
+  border-radius: 8px;
+  border: 0.5px solid #ffea9e;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(16.64px);
+  -webkit-backdrop-filter: blur(16.64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Homepage digit lit — Digital Numbers 49.15px weight 400 #FFFFFF
+   (node I2167:9040;186:2617 — fontSize 49.152px) */
+.home-digit-box__lit {
+  font-family: "Digital Numbers", monospace;
+  font-weight: 400;
+  font-size: 49.15px;
+  line-height: 1;
+  color: #ffffff;
+  user-select: none;
+  padding-left: 3px;
+}
+
+/* ============================================================
+   Responsive — homepage header / hero
+   Design artboard: 1512px
+   ============================================================ */
+
+@media (max-width: 1280px) {
+  .home-header__inner {
+    padding: 12px 80px;
+  }
+
+  .home-hero__content {
+    width: calc(100% - 160px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .home-header__inner {
+    padding: 12px 40px;
+  }
+
+  .home-header__left {
+    gap: 32px;
+  }
+
+  .home-header__nav {
+    gap: 8px;
+  }
+
+  .home-hero__content {
+    width: calc(100% - 80px);
+    padding-top: 64px;
+  }
+
+  .home-hero__root-logo {
+    width: 340px;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-header {
+    height: auto;
+    min-height: 64px;
+  }
+
+  .home-header__inner {
+    padding: 12px 24px;
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+  }
+
+  .home-header__nav {
+    gap: 4px;
+  }
+
+  .home-header__nav-link {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  .home-hero__content {
+    width: calc(100% - 48px);
+    padding-top: 48px;
+    gap: 28px;
+  }
+
+  .home-hero__root-logo {
+    width: 260px;
+    height: auto;
+  }
+
+  .home-countdown__units {
+    gap: 24px;
+  }
+
+  .home-count-unit {
+    width: auto;
+    gap: 10px;
+  }
+
+  .home-count-unit__label {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .home-digit-box {
+    width: 40px;
+    height: 64px;
+  }
+
+  .home-digit-box__lit {
+    font-size: 38px;
+  }
+
+  .home-count-unit__digits {
+    gap: 10px;
+  }
+
+  .home-hero__event-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .home-hero__ctas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .home-hero__cta {
+    font-size: 18px;
+    min-width: 0;
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-header__inner {
+    padding: 10px 16px;
+  }
+
+  .home-hero__root-logo {
+    width: 200px;
+    height: auto;
+  }
+
+  .home-countdown__units {
+    gap: 16px;
+  }
+
+  .home-digit-box {
+    width: 34px;
+    height: 54px;
+    border-radius: 6px;
+  }
+
+  .home-digit-box__lit {
+    font-size: 32px;
+    padding-left: 2px;
+  }
+
+  .home-count-unit__digits {
+    gap: 8px;
+  }
+
+  .home-count-unit__label {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+/* ============================================================
+   Homepage — content sections  (Part B)
+   Values sourced from MoMorph screen i87tDx10uM
+   CSS prefixes: .home-root-further*, .home-awards*, .home-award-card*,
+     .home-kudos*, .home-footer*, .home-widget*
+   ============================================================ */
+
+/* -------------------------------------------------------
+   Root Further Section — node 3204:10152 (Frame 486)
+   Section outer: full-width, bg #00101A
+   Inner: max-width 1152px, padding 120px 104px, flex-col gap 32px center
+   ------------------------------------------------------- */
+.home-root-further {
+  position: relative;
+  z-index: 2; /* content above the shared key-visual layers (bg bleeds in behind) */
+  width: 100%;
+  /* Transparent: the shared .home-keyvisual-region provides the dark base so
+     the hero artwork can bleed into the top of this section. */
+  background-color: transparent;
+}
+
+.home-root-further__inner {
+  max-width: 1152px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 120px 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Watermark group — node 3204:10153 Group 434
+   290×134px: ROOT text (189×67) stacked above FURTHER text (290×67) */
+.home-root-further__watermark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 290px;
+  height: 134px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.home-root-further__watermark-root {
+  /* node 3204:10155: 189×67px, top of group */
+  position: absolute;
+  top: 0;
+  left: 51px; /* centered within 290px group: (290-189)/2 ≈ 51 */
+  width: 189px;
+  height: 67px;
+  object-fit: contain;
+}
+
+.home-root-further__watermark-further {
+  /* node 3204:10154: 290×67px, bottom of group */
+  position: absolute;
+  top: 67px;
+  left: 0;
+  width: 290px;
+  height: 67px;
+  object-fit: contain;
+}
+
+/* Body content — mms_B4_content */
+.home-root-further__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* paragraphs separated by margin below */
+}
+
+/* Body paragraph — node 3204:10156 / 3204:10162
+   Montserrat 700 24px/32px text-align justified */
+.home-root-further__para {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: #ffffff;
+  text-align: justify;
+  margin: 0 0 24px 0;
+}
+
+.home-root-further__para:last-child {
+  margin-bottom: 0;
+}
+
+/* Quote block — node 3204:10161
+   Montserrat 700 20px/32px #FFFFFF text-align center */
+.home-root-further__quote {
+  margin: 8px 0 24px 0;
+  padding: 0;
+  border: none;
+  text-align: center;
+}
+
+.home-root-further__quote-text {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 32px;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+}
+
+.home-root-further__quote-attribution {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 32px;
+  color: #ffffff;
+  font-style: normal;
+}
+
+/* -------------------------------------------------------
+   Awards Section — node 2167:9068 (Hệ thống giải thưởng)
+   Section: padding 120px 144px on artboard-relative outer wrapper
+   Inner: max-width 1224px centered, flex-col gap 80px
+   ------------------------------------------------------- */
+.home-awards {
+  width: 100%;
+  background-color: #00101a;
+  padding: 120px 144px;
+}
+
+.home-awards__inner {
+  max-width: 1224px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+/* Header — node 2167:9069 mms_C1_Header Giải thưởng, gap 16px */
+.home-awards__header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Caption — node 2167:9070
+   Montserrat 700 24px/32px #FFFFFF */
+.home-awards__caption {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Divider — node 2167:9071 Rectangle 26 — 1px solid #2E3940 */
+.home-awards__divider {
+  width: 100%;
+  height: 1px;
+  background-color: #2e3940;
+}
+
+/* Title row — node 2167:9072 Frame 488, gap 32px row */
+.home-awards__title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Title — node 2167:9073
+   Montserrat 700 57px/64px #FFEA9E letter-spacing -0.25px */
+.home-awards__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 57px;
+  line-height: 64px;
+  letter-spacing: -0.25px;
+  color: #ffea9e;
+  margin: 0;
+}
+
+/* Grid — mms_C2_Award list: 3-col, rows gap 80px, cols gap 80px */
+.home-awards__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 80px;
+}
+
+/* -------------------------------------------------------
+   Award Card — nodes 2167:9075…9081
+   Card: flex-col gap 24px, width 336px on desktop
+   ------------------------------------------------------- */
+.home-award-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  transition: transform 200ms ease;
+}
+
+.home-award-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Image zone — mms_C2.1.1_Picture-Award: 336×336px
+   box-shadow glow, mix-blend-mode: screen on glow bg */
+.home-award-card__image-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.25),
+    0 0 6px 0 #fae287;
+  transition: box-shadow 200ms ease;
+  background-color: #0a0d10;
+}
+
+.home-award-card:hover .home-award-card__image-wrap {
+  box-shadow:
+    0 6px 12px 0 rgba(0, 0, 0, 0.4),
+    0 0 16px 0 #fae287;
+}
+
+/* Glow background — MM_MEDIA_Award BG (336×336): mix-blend-mode screen */
+.home-award-card__glow {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  mix-blend-mode: screen;
+}
+
+/* Award name image — centered over glow */
+.home-award-card__title-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: 80%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Text content zone — Frame 490: flex-col gap 4px */
+.home-award-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Title (accessible h3 — text form of image title)
+   node I2167:9075;214:1021: Montserrat 400 24px/32px #FFEA9E */
+.home-award-card__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: #ffea9e;
+  margin: 0;
+}
+
+/* Description — node I2167:9075;214:1022
+   Montserrat 400 16px/24px #FFFFFF letter-spacing 0.5px — 2-line clamp */
+.home-award-card__desc {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* "Chi tiết" link — node mms_C2.1.4_Button-IC
+   Montserrat 500 16px/24px #FFFFFF, padding 16px 0, gap 4px row, align center */
+.home-award-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 0;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.home-award-card__link:hover {
+  color: #ffea9e;
+}
+
+/* -------------------------------------------------------
+   Kudos Section — node 3390:10349 (mms_D1_Sunkudos)
+   Section wrapper: padding 120px 144px, bg #00101A
+   Card: max-width 1120px, 500px height, bg #0F0F0F, border-radius 16px
+         relative for bg image, flex row align center
+   ------------------------------------------------------- */
+.home-kudos {
+  width: 100%;
+  background-color: #00101a;
+  padding: 120px 144px;
+}
+
+.home-kudos__card {
+  position: relative;
+  max-width: 1120px;
+  width: 100%;
+  height: 500px;
+  margin: 0 auto;
+  border-radius: 16px;
+  background-color: #0f0f0f;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 46px 64px;
+}
+
+/* Background image — MM_MEDIA_Kudos Background */
+.home-kudos__bg-img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Content left — mms_D2_Content: 457×408px, gap 32px */
+.home-kudos__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 457px;
+}
+
+/* Text group — Frame 494: gap 16px */
+.home-kudos__text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Label — node I3390:10349;313:8421
+   Montserrat 700 24px/32px #FFFFFF */
+.home-kudos__label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Title — node I3390:10349;313:8422
+   Montserrat 700 57px/64px #FFEA9E letter-spacing -0.25px */
+.home-kudos__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 57px;
+  line-height: 64px;
+  letter-spacing: -0.25px;
+  color: #ffea9e;
+  margin: 0;
+}
+
+/* Description — node I3390:10349;313:8423
+   Montserrat 700 16px/24px #FFFFFF letter-spacing 0.5px text-justified */
+.home-kudos__desc {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-align: justify;
+  margin: 0;
+}
+
+/* Eyebrow lead ("ĐIỂM MỚI CỦA SAA 2025.") on its own line above the body copy */
+.home-kudos__desc-lead {
+  display: block;
+}
+
+/* CTA button — node mms_D2.1_Button-IC
+   126×56px, bg #FFEA9E, border-radius 4px, padding 16px, gap 8px */
+.home-kudos__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 126px;
+  height: 56px;
+  padding: 16px;
+  background-color: #ffea9e;
+  border-radius: 4px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #00101a;
+  text-decoration: none;
+  transition:
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+  white-space: nowrap;
+}
+
+.home-kudos__btn:hover {
+  box-shadow:
+    0 4px 16px rgba(255, 234, 158, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.home-kudos__btn:active {
+  box-shadow: none;
+  background-color: rgba(255, 234, 158, 0.85);
+}
+
+/* Art right — kudos logo area, z-index above bg */
+.home-kudos__art {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-kudos__logo {
+  width: 364px;
+  height: 72px;
+  object-fit: contain;
+}
+
+/* -------------------------------------------------------
+   Footer — node 5001:14800 (mms_7_Footer)
+   padding 40px 90px, border-top 1px solid #2E3940
+   flex row, align center, justify space-between
+   ------------------------------------------------------- */
+.home-footer {
+  width: 100%;
+  background-color: #00101a;
+  border-top: 1px solid #2e3940;
+}
+
+.home-footer__inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 90px;
+  max-width: 1512px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Left side: logo + nav — Frame 488, gap 80px */
+.home-footer__left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 80px;
+}
+
+/* Logo — 69×64px */
+.home-footer__logo {
+  width: 69px;
+  height: 64px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Nav list — Frame 476, gap 48px, flex row */
+.home-footer__nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 48px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Nav link — Montserrat 700 16px/24px #FFFFFF, padding 16px */
+.home-footer__nav-link {
+  display: block;
+  padding: 16px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.home-footer__nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Highlight state — node mms_7.3_Button-IC (Award Information)
+   bg rgba(255,234,158,0.10), text #FFEA9E with glow shadow */
+.home-footer__nav-link--highlight {
+  background-color: rgba(255, 234, 158, 0.1);
+  color: #ffffff;
+  text-shadow:
+    0 4px 4px rgba(0, 0, 0, 0.25),
+    0 0 6px #fae287;
+}
+
+.home-footer__nav-link--highlight:hover {
+  background-color: rgba(255, 234, 158, 0.18);
+}
+
+/* Copyright — Montserrat Alternates 700 16px/24px #FFFFFF */
+.home-footer__copyright {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------
+   Widget Button — node 5022:15169 (mms_6_Widget Button)
+   Fixed bottom-right pill: 106×64px, bg #FFEA9E, border-radius 100px
+   box-shadow: 0 4px 4px rgba(0,0,0,0.25), 0 0 6px #FAE287
+   padding 16px gap 8px flex row align center
+   ------------------------------------------------------- */
+.home-widget {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  transition: opacity 150ms ease;
+}
+
+/* Hidden while a dialog/drawer is open so the pill never overlaps it. */
+.home-widget--hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.home-widget__pill {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 106px;
+  height: 64px;
+  padding: 16px;
+  background-color: #ffea9e;
+  border-radius: 100px;
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.25),
+    0 0 6px 0 #fae287;
+  cursor: pointer;
+  transition: filter 150ms ease;
+}
+
+.home-widget__pill:hover {
+  filter: brightness(1.05);
+}
+
+.home-widget__pill:focus-visible {
+  outline: 2px solid #ffea9e;
+  outline-offset: 3px;
+}
+
+/* Separator "/" — Montserrat 700 24px/32px #00101A */
+.home-widget__sep {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: #00101a;
+  user-select: none;
+}
+
+.home-widget__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* ── FAB speed-dial expanded menu ──────────────────────────────────────────
+   Container 313:9140: flex column, align-items flex-end, gap 20px
+   Mirrors the bottom-right anchor of .home-widget (position:fixed bottom/right
+   are inherited from the parent — the menu just stacks upward from the close
+   button position).
+   -------------------------------------------------------------------------- */
+.home-widget__menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+/* Action buttons — Thể lệ (149×64) and Viết KUDOS (214×64)
+   I313:9140;214:3799 / I313:9140;214:3732
+   padding 16px, gap 8px, border-radius 4px, bg #FFEA9E
+   Text: Montserrat 700 24px/32px #00101A */
+.home-widget__action-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 64px;
+  padding: 16px;
+  background-color: #ffea9e;
+  border-radius: 4px;
+  box-shadow:
+    0 4px 4px 0 rgba(0, 0, 0, 0.25),
+    0 0 6px 0 #fae287;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: filter 150ms ease;
+}
+
+.home-widget__action-btn:hover {
+  filter: brightness(1.05);
+}
+
+.home-widget__action-btn:focus-visible {
+  outline: 2px solid #ffea9e;
+  outline-offset: 3px;
+}
+
+.home-widget__action-label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: #00101a;
+  user-select: none;
+}
+
+/* Red circular close button — I313:9140;214:3827
+   56×56, border-radius 100px, bg #D4271D */
+.home-widget__close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 100px;
+  background-color: #d4271d;
+  box-shadow: 0 4px 4px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: filter 150ms ease;
+}
+
+.home-widget__close-btn:hover {
+  filter: brightness(1.08);
+}
+
+.home-widget__close-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   Responsive — Homepage content sections (Part B)
+   Artboard: 1512px
+   ============================================================ */
+
+@media (max-width: 1280px) {
+  .home-root-further__inner {
+    padding: 100px 80px;
+  }
+
+  .home-awards {
+    padding: 100px 80px;
+  }
+
+  .home-kudos {
+    padding: 100px 80px;
+  }
+
+  .home-footer__inner {
+    padding: 40px 80px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .home-root-further__inner {
+    padding: 80px 40px;
+  }
+
+  .home-root-further__para {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .home-awards {
+    padding: 80px 40px;
+  }
+
+  .home-awards__title {
+    font-size: 42px;
+    line-height: 52px;
+  }
+
+  .home-awards__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px;
+  }
+
+  .home-kudos {
+    padding: 80px 40px;
+  }
+
+  .home-kudos__card {
+    height: auto;
+    padding: 48px;
+  }
+
+  .home-kudos__title {
+    font-size: 42px;
+    line-height: 52px;
+  }
+
+  .home-kudos__logo {
+    width: 280px;
+    height: auto;
+  }
+
+  .home-footer__inner {
+    padding: 32px 40px;
+  }
+
+  .home-footer__left {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-root-further__inner {
+    padding: 60px 24px;
+  }
+
+  .home-root-further__para {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .home-root-further__quote-text,
+  .home-root-further__quote-attribution {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .home-root-further__watermark {
+    width: 220px;
+    height: 100px;
+  }
+
+  .home-root-further__watermark-root {
+    width: 140px;
+    height: 50px;
+    left: 40px;
+  }
+
+  .home-root-further__watermark-further {
+    width: 220px;
+    height: 50px;
+    top: 50px;
+  }
+
+  .home-awards {
+    padding: 60px 24px;
+  }
+
+  .home-awards__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .home-awards__caption {
+    font-size: 18px;
+  }
+
+  .home-awards__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+
+  .home-kudos {
+    padding: 60px 24px;
+  }
+
+  .home-kudos__card {
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    padding: 40px 32px;
+    gap: 32px;
+  }
+
+  .home-kudos__content {
+    max-width: 100%;
+  }
+
+  .home-kudos__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .home-kudos__art {
+    align-self: center;
+  }
+
+  .home-kudos__logo {
+    width: 240px;
+    height: auto;
+  }
+
+  .home-footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 32px 24px;
+  }
+
+  .home-footer__left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .home-footer__nav {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .home-footer__nav-link {
+    font-size: 14px;
+    padding: 12px 8px;
+  }
+
+  .home-widget {
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-root-further__inner {
+    padding: 48px 16px;
+  }
+
+  .home-awards {
+    padding: 48px 16px;
+  }
+
+  .home-awards__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .home-kudos {
+    padding: 48px 16px;
+  }
+
+  .home-kudos__card {
+    padding: 32px 20px;
+  }
+
+  .home-footer__inner {
+    padding: 24px 16px;
+  }
+}
+
+/* ============================================================
+   AWARD INFORMATION PAGE — /award-information (MoMorph zFYDgyj_pD)
+   CSS prefixes: .award-info, .award-info-hero*, .award-info-body*,
+     .award-nav*, .award-block*
+   ============================================================ */
+
+.award-info {
+  background-color: #00101a;
+}
+
+/* ---- Hero: keyvisual artwork + page title (mms_3_Keyvisual + mms_A_Title) ---- */
+.award-info-hero {
+  position: relative;
+  width: 100%;
+  background-color: #00101a;
+  overflow: hidden;
+}
+
+.award-info-hero__bg,
+.award-info-hero__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 620px;
+}
+
+.award-info-hero__bg {
+  z-index: 0;
+}
+
+.award-info-hero__overlay {
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 16, 26, 0) 0%,
+    rgba(0, 16, 26, 0) 45%,
+    #00101a 100%
+  );
+  pointer-events: none;
+}
+
+.award-info-hero__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1512px;
+  margin: 0 auto;
+  padding: 48px 144px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+
+.award-info-hero__logo {
+  align-self: flex-start;
+  width: 300px;
+  height: auto;
+}
+
+.award-info-hero__title-group {
+  /* Full content-box width so the divider spans the whole inner width;
+     caption + title are still centred via text-align. */
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+/* Divider between caption and title — node 313:8455 (Rectangle 26) */
+.award-info-hero__divider {
+  width: 100%;
+  height: 1px;
+  background-color: #2e3940;
+  margin: 4px 0;
+}
+
+.award-info-hero__caption {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.award-info-hero__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 57px;
+  line-height: 64px;
+  letter-spacing: -0.25px;
+  color: #ffea9e;
+  margin: 0;
+}
+
+/* ---- Body: sticky left nav + blocks column (mms_B) ---- */
+.award-info-body {
+  width: 100%;
+  background-color: #00101a;
+  padding: 70px 144px 120px;
+}
+
+.award-info-body__inner {
+  max-width: 1224px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.award-info-body__aside {
+  flex-shrink: 0;
+  width: 240px;
+  position: sticky;
+  top: 100px; /* sits below the 80px sticky header */
+}
+
+.award-info-body__blocks {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Horizontal rule between consecutive award blocks (design Rectangle 14),
+   centred in the gap. */
+.award-block:not(:last-child) {
+  padding-bottom: 72px;
+  border-bottom: 1px solid #2e3940;
+  margin-bottom: 72px;
+}
+
+/* ---- Left nav scrollspy — node mms_C_Menu list ---- */
+.award-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.award-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #ffffff;
+  text-decoration: none;
+  padding-bottom: 4px;
+  border-bottom: 1px solid transparent;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.award-nav__icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.award-nav__link:hover {
+  color: #ffea9e;
+}
+
+.award-nav__link--active {
+  color: #ffea9e;
+  border-bottom-color: #ffea9e;
+  text-shadow: 0 0 6px #fae287;
+}
+
+/* ---- Award detail block — node mms_D.1…D.6 ---- */
+.award-block {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start; /* trophy top aligns with the content column top */
+  gap: 64px;
+  scroll-margin-top: 100px; /* clears the sticky header on deep-link/click scroll */
+}
+
+.award-block--reverse {
+  flex-direction: row-reverse;
+}
+
+/* Trophy: shared 336×336 frame + centred award name graphic */
+.award-block__trophy {
+  position: relative;
+  flex-shrink: 0;
+  width: 336px;
+  height: 336px;
+}
+
+.award-block__trophy-frame {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.award-block__trophy-name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 69%; /* 232/336 — scales with the trophy */
+  height: auto;
+  object-fit: contain;
+}
+
+.award-block__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.award-block__title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: #ffea9e; /* drives the gold TargetIcon */
+}
+
+.award-block__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  color: #ffea9e;
+  margin: 0;
+}
+
+.award-block__icon {
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.award-block__desc {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-align: justify;
+  white-space: pre-line; /* renders \n\n paragraph breaks (Signature, MVP) */
+  margin: 0;
+}
+
+.award-block__meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: #ffea9e; /* label gold */
+}
+
+/* Quantity row is ruled top & bottom (design Rectangle 8 / Rectangle 10). */
+.award-block__meta--divided {
+  border-top: 1px solid #2e3940;
+  border-bottom: 1px solid #2e3940;
+  padding: 32px 0;
+}
+
+.award-block__meta-label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: #ffea9e;
+}
+
+.award-block__meta-qty {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  color: #ffffff;
+}
+
+.award-block__meta-unit {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 18px;
+  color: #ffffff;
+}
+
+.award-block__prize {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* "Hoặc" separator with a rule filling the remaining width (design Frame 524). */
+.award-block__prize-or {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.award-block__prize-or::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background-color: #2e3940;
+}
+
+.award-block__prize-value {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.award-block__prize-caption {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+  color: #8a97a0;
+  margin: 0;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1280px) {
+  .award-info-hero__inner {
+    padding: 48px 64px 64px;
+  }
+
+  .award-info-body {
+    padding: 24px 64px 96px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .award-info-hero__title {
+    font-size: 44px;
+    line-height: 52px;
+  }
+
+  .award-info-body__inner {
+    gap: 48px;
+  }
+
+  .award-info-body__aside {
+    width: 200px;
+  }
+
+  .award-block {
+    gap: 40px;
+  }
+
+  .award-block__trophy {
+    width: 264px;
+    height: 264px;
+  }
+}
+
+@media (max-width: 768px) {
+  .award-info-hero__inner {
+    padding: 32px 24px 48px;
+    gap: 56px;
+  }
+
+  .award-info-hero__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .award-info-hero__caption {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .award-info-body {
+    padding: 24px 24px 64px;
+  }
+
+  /* Nav collapses to a horizontal scroller above the content */
+  .award-info-body__inner {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .award-info-body__aside {
+    position: static;
+    width: 100%;
+  }
+
+  .award-nav__list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .award-nav__link {
+    white-space: nowrap;
+  }
+
+  /* Blocks stack image-over-text */
+  .award-block,
+  .award-block--reverse {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .award-block__trophy {
+    align-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .award-info-hero__title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .award-info-body {
+    padding: 16px 16px 48px;
+  }
+
+  .award-block__trophy {
+    width: 220px;
+    height: 220px;
+  }
+
+  .award-block__title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .award-block__meta-label {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .award-block__meta-qty,
+  .award-block__prize-value {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}
+
+/* ============================================================
+   KUDOS LIVE BOARD — /kudos (MoMorph MaZUn5xHXZ)
+   CSS prefixes: .kudos-page, .kudos-banner*, .kudos-input-bar*
+   Design artboard: 1440px. Page bg: #00101A.
+   ============================================================ */
+
+/* Page wrapper */
+.kudos-page {
+  min-height: 100vh;
+  background-color: #00101a;
+  color: #ffffff;
+}
+
+/* -------------------------------------------------------
+   Banner — node 2940:13437 (A_KV Kudos)
+   Full-width hero with decorative keyvisual background.
+   Content area: 1152px centred (144px side padding on 1440px artboard).
+   Title: Montserrat 700 36px/44px #FFEA9E.
+   KUDOS wordmark: 593×104px.
+   Fix #1: negative margin-top so the KV bg starts behind the sticky 80px header.
+   ------------------------------------------------------- */
+.kudos-banner {
+  position: relative;
+  width: 100%;
+  /* Pull the entire banner up by the header height so the KV artwork fills
+     behind the translucent sticky header. padding-top compensates so the
+     visible content is still at the correct y position. */
+  margin-top: -80px;
+  padding-top: 80px;
+  /* Fix #1: extend banner height so the KV bg spans behind the entire input bar
+     (~72px pill + 48px padding-bottom = 120px extra below the inner content).
+     min-height raised from 344px to cover banner content + input bar overlap. */
+  min-height: 464px;
+  background-color: #00101a;
+  overflow: visible;
+}
+
+/* Keyvisual background — fills the banner height + extends below to cover the
+   overlapping input bar pills (Fix #1: bottom extended by 72px pill height). */
+.kudos-banner__bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Extend 72px below the banner to paint behind the full input bar pill row */
+  bottom: -72px;
+  z-index: 0;
+}
+
+/* Gradient overlay — ensures title text stays legible over the artwork
+   (mirrors the design's "Cover" gradient: linear-gradient 25deg, #00101A 15%, transparent 48%) */
+.kudos-banner__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* Match bg extension so overlay covers the same painted region (Fix #1) */
+  bottom: -72px;
+  z-index: 1;
+  background: linear-gradient(
+    25deg,
+    #00101a 14.74%,
+    rgba(0, 19, 32, 0) 47.8%
+  );
+  pointer-events: none;
+}
+
+/* Content wrapper — node 2940:13436 (Frame 487)
+   max-width 1152px, padding 0 144px, flex-col gap 10px */
+.kudos-banner__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 104px 144px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Title — node 2940:13439
+   Montserrat 700 36px/44px #FFEA9E letter-spacing 0px */
+.kudos-banner__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 44px;
+  letter-spacing: 0px;
+  color: #ffea9e;
+  margin: 0;
+}
+
+/* Wordmark container — node 2940:13440 (MM_MEDIA_Kudos logo, 593×104px) */
+.kudos-banner__wordmark-wrap {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* KUDOS wordmark image — contains within natural dimensions */
+.kudos-banner__wordmark {
+  width: 593px;
+  height: 104px;
+}
+
+/* -------------------------------------------------------
+   Input bar — node 2940:13449 (A.1_Button ghi nhận)
+   Section wrapper is full-width with 144px side padding.
+   Pill: 738px wide, 72px tall, border-radius 68px.
+   Fix #2: section bg transparent + negative margin-top to overlap banner bottom.
+   Fix #3: two pills side-by-side (write pill + search pill).
+   ------------------------------------------------------- */
+.kudos-input-bar {
+  /* Transparent so the banner bg shows behind the pill row (fix #2) */
+  width: 100%;
+  background-color: transparent;
+  /* Pull the row up to overlap the banner's lower edge (fix #2) */
+  position: relative;
+  z-index: 2;
+  margin-top: -48px;
+}
+
+/* Row wrapper — replicates node 2940:13448 "Button chuc nang"
+   Full width with same 144px padding as the banner content.
+   Two pills side-by-side (fix #3). */
+.kudos-input-bar__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 144px 48px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Pill button — node 2940:13449
+   height 72px, border-radius 68px, border 1px solid #998C5F,
+   bg rgba(255,234,158,0.10), padding 24px 16px, gap 8px */
+.kudos-input-bar__pill {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 72px;
+  flex: 1 1 auto;
+  max-width: 738px;
+  padding: 24px 16px;
+  border: 1px solid #998c5f;
+  border-radius: 68px;
+  background: rgba(255, 234, 158, 0.1);
+  cursor: pointer; /* write pill opens the create-kudo dialog */
+}
+
+/* Search pill — Fix #2: flex:1 so it stretches to fill remaining row width,
+   right edge aligning with the highlight section container's right edge.
+   Still presentational (no handler) → keep the default cursor. */
+.kudos-input-bar__pill--search {
+  flex: 1;
+  max-width: none;
+  cursor: default;
+  width: auto;
+}
+
+/* Pencil icon — node I2940:13449;186:2759 (MM_MEDIA_Pen, 24×24px) */
+.kudos-input-bar__icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+/* Placeholder text — node I2940:13449;186:2760
+   Montserrat 700 16px/24px #FFFFFF letter-spacing 0.15px */
+.kudos-input-bar__placeholder {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+/* ============================================================
+   Responsive — Kudos Live Board
+   Artboard: 1440px
+   ============================================================ */
+
+@media (max-width: 1280px) {
+  .kudos-banner__inner {
+    padding: 96px 80px 72px;
+  }
+
+  .kudos-input-bar__inner {
+    padding: 0 80px 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .kudos-banner__inner {
+    padding: 80px 40px 64px;
+  }
+
+  .kudos-banner__title {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .kudos-banner__wordmark {
+    width: 440px;
+    height: auto;
+  }
+
+  .kudos-input-bar__inner {
+    padding: 0 40px 32px;
+  }
+
+  .kudos-input-bar__pill {
+    max-width: 100%;
+  }
+
+  .kudos-input-bar__pill--search {
+    width: 260px;
+    max-width: 260px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kudos-banner {
+    min-height: 280px;
+  }
+
+  .kudos-banner__inner {
+    padding: 64px 24px 48px;
+  }
+
+  .kudos-banner__title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .kudos-banner__wordmark {
+    width: 300px;
+    height: auto;
+  }
+
+  .kudos-input-bar__inner {
+    padding: 0 24px 28px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .kudos-input-bar__pill {
+    height: 56px;
+    padding: 16px 12px;
+    border-radius: 48px;
+  }
+
+  .kudos-input-bar__pill--search {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .kudos-input-bar__placeholder {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kudos-banner__inner {
+    padding: 48px 16px 40px;
+  }
+
+  .kudos-banner__title {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .kudos-banner__wordmark {
+    width: 220px;
+    height: auto;
+  }
+
+  .kudos-input-bar__inner {
+    padding: 0 16px 24px;
+  }
+
+  .kudos-input-bar__placeholder {
+    font-size: 13px;
+  }
+}
+
+/* ============================================================
+   KUDOS HIGHLIGHT SECTION — spec B.1/B.2/B.5 (MoMorph MaZUn5xHXZ)
+   CSS prefixes: .kudos-highlight*
+   ============================================================ */
+
+/* Section wrapper */
+.kudos-highlight {
+  width: 100%;
+  background-color: #00101a;
+  padding: 80px 0 64px;
+}
+
+/* Header: subtitle (full width) → divider → title row (title left + filters right).
+   The 1px #2E3940 divider sits BETWEEN the subtitle and the title, spanning the
+   full header width — drawn as the subtitle's border-bottom. */
+.kudos-highlight__header {
+  display: flex;
+  flex-direction: column;
+  max-width: 1440px;
+  margin: 0 auto 48px;
+  padding: 0 144px;
+}
+
+/* Title row — title (left) + filters (right) */
+.kudos-highlight__title-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+/* Subtitle — "Sun* Annual Awards 2025" — Montserrat 700 24px/32px #FFFFFF.
+   Its border-bottom is the full-width divider between subtitle and title. */
+.kudos-highlight__subtitle {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffffff;
+  margin: 0;
+  padding-bottom: 16px;
+  /* Divider BETWEEN subtitle and title — full header width, #2E3940 */
+  border-bottom: 1px solid #2e3940;
+}
+
+/* Title — "HIGHLIGHT KUDOS"
+   Montserrat 700 57px/64px #FFEA9E letter-spacing -0.25px */
+.kudos-highlight__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 57px;
+  line-height: 64px;
+  letter-spacing: -0.25px;
+  color: #ffea9e;
+  margin: 0;
+}
+
+/* Empty state text */
+.kudos-highlight__empty {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #8a97a0;
+  text-align: center;
+  padding: 48px 144px;
+  margin: 0;
+}
+
+/* -------------------------------------------------------
+   Carousel wrapper — position:relative so absolute arrows can anchor to it.
+   Fix #7: arrows are absolutely positioned, not in a controls row.
+   ------------------------------------------------------- */
+.kudos-highlight__carousel-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Edge gradients — fade the peeking side cards into the dark page background.
+   Left half: opaque #00101A at the far-left edge → transparent toward center.
+   Right half: the mirror. Absolutely positioned (so NOT flex items of the wrap),
+   below the arrows (z-index 10) and click-through (pointer-events:none).
+   Note: the transparent stop uses the same colour at 0 alpha (rgba(0,16,26,0))
+   rather than a white 0-alpha stop, so the fade stays dark instead of greying. */
+.kudos-highlight__carousel-wrap::before,
+.kudos-highlight__carousel-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 25%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.kudos-highlight__carousel-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, #00101a 50%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Right gradient — inverse of the left (180° rotation of the 90deg gradient) */
+.kudos-highlight__carousel-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, #00101a 50%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* Embla carousel — full width with overflow visible so side cards peek in */
+.kudos-highlight__carousel {
+  width: 100%;
+  overflow: visible;
+}
+
+/* Override shadcn CarouselContent default negative margin;
+   allow overflow so faded side cards are partially visible.
+   Fix #6: negative margin must match item padding-left (24px) for correct Embla spacing. */
+.kudos-highlight__carousel-content {
+  overflow: visible !important;
+  /* Symmetric 24px gap between slides (replaces the asymmetric -ml/pl trick so
+     the centered slide is truly centered, not nudged right by half a gap). */
+  margin-left: 0 !important;
+  gap: 24px;
+}
+
+/* Each slide is exactly the card width (528px) so the inner card fills it with
+   NO empty space, and Embla's align:center centers the CARD on screen.
+   max-width:90vw keeps it within the viewport on small screens (the card's
+   own max-width:100% then shrinks it to fit). */
+.kudos-highlight__carousel-item {
+  flex: 0 0 528px;
+  width: 528px;
+  max-width: 90vw;
+  padding-left: 0;
+}
+
+/* Card wrapper — opacity + overlay transitions only.
+   NO scale transform: all cards stay the SAME size (528px) and the inter-card
+   space stays exactly the 24px flex gap (scaling shrank side cards toward their
+   centre, both making them unequal and inflating the visible gap). */
+.kudos-highlight__card-wrap {
+  position: relative;
+  width: 100%;
+  transition: opacity 300ms ease;
+}
+
+/* Active (center) card — full opacity; overlay hidden */
+.kudos-highlight__card-wrap--active {
+  opacity: 1;
+}
+
+.kudos-highlight__card-wrap--active::after {
+  content: none;
+}
+
+/* Faded (side) cards — same size, just dimmed + dark half-shadow overlay */
+.kudos-highlight__card-wrap--faded {
+  opacity: 0.85;
+}
+
+/* Dark translucent overlay covering the faded/side cards ("half-shadowed") */
+.kudos-highlight__card-wrap--faded::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 16, 26, 0.5);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Arrow buttons — 48×48px, absolutely positioned on left/right peeking items (fix #7).
+   Vertically centered within the carousel track. */
+.kudos-highlight__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 150ms ease;
+}
+
+/* Prev arrow — sits over the left peeking item (~19% from left edge) */
+.kudos-highlight__arrow--prev {
+  left: 10%;
+}
+
+/* Next arrow — sits over the right peeking item (~19% from right edge) */
+.kudos-highlight__arrow--next {
+  right: 10%;
+}
+
+.kudos-highlight__arrow:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+/* Disabled state — spec: opacity-40 cursor-not-allowed */
+.kudos-highlight__arrow--disabled,
+.kudos-highlight__arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Pagination — "2/5"
+   Fix #9: Montserrat 700 28px/36px #999999 (was 14px #FFF) */
+/* Pagination row: prev arrow + "current/total" + next arrow */
+.kudos-highlight__pagination {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  user-select: none;
+}
+
+/* Small page arrow buttons beside the count — same action as the overlay arrows */
+.kudos-highlight__page-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+.kudos-highlight__page-arrow:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+/* The "current/total" count */
+.kudos-highlight__page-count {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* Current page number (before "/") — gold, 45px */
+.kudos-highlight__page-current {
+  color: #ffea9e;
+  font-size: 45px;
+  line-height: 1;
+}
+
+/* "/total" — gray, 28px */
+.kudos-highlight__page-total {
+  color: #999999;
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* ============================================================
+   KUDOS CARD — shared (highlight variant + feed variant)
+   Design: MoMorph screen MaZUn5xHXZ, node C.3_KUDO Post 3127:21871
+   CSS prefixes: .kudos-card*, .kudos-card-people*, .kudos-gallery*
+   Card bg: #FFF8E1 (cream)  border-radius: 24px
+   padding: 40px 40px 16px 40px  flex-col gap 16px
+   ============================================================ */
+
+/* Card container — cream island on dark page bg */
+.kudos-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fff8e1;
+  width: 100%;
+}
+
+/* Feed variant — 680px wide, no border, radius 24px, padding 40px 40px 16px */
+.kudos-card--feed {
+  border-radius: 24px;
+  padding: 40px 40px 32px 40px;
+}
+
+/* Highlight variant — 528px wide, content-height (no forced square),
+   border 4px solid #FFEA9E, border-radius 16px, padding 24px. */
+.kudos-card--highlight {
+  width: 528px;
+  max-width: 100%;
+  border: 4px solid #ffea9e;
+  border-radius: 16px;
+  padding: 24px 24px 24px 24px;
+  overflow: hidden;
+}
+
+/* Divider — 1px full-width gold line (#FFEA9E, per design). */
+.kudos-card__divider {
+  height: 1px;
+  background: #ffea9e;
+  width: 100%;
+}
+
+/* Content area wrapper — flex column gap 16px */
+.kudos-card__content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Time label — Montserrat 700 16px/24px #999999 */
+.kudos-card__time {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #999999;
+}
+
+/* Category label row — centered, category text + pen icon */
+.kudos-card__category-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Category label — Montserrat 700 16px/24px #00101A */
+.kudos-card__category-label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #00101a;
+}
+
+/* .kudos-card__category-icon — removed (Fix #8: category icon deleted) */
+
+/* Content box — rounded gold-tint wrapper */
+.kudos-card__content-box {
+  border: 1px solid #ffea9e;
+  background: rgba(255, 234, 158, 0.40);
+  border-radius: 12px;
+  padding: 16px 24px;
+  align-self: stretch;
+}
+
+/* Content text — Montserrat 20px/32px #00101A. Weight 400 so the editor's
+   formatting (bold via <b>, italic, strike, lists, quote, links) renders exactly
+   as typed; bold text comes from the inline tags, not a blanket 700. */
+.kudos-card__content {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 32px;
+  color: #00101a;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 3-line clamp — highlight variant */
+.kudos-card__content--clamp3 {
+  -webkit-line-clamp: 3;
+}
+
+/* 5-line clamp — feed variant */
+.kudos-card__content--clamp5 {
+  -webkit-line-clamp: 5;
+}
+
+/* Hashtags row — red inline text buttons, single line ellipsis */
+.kudos-card__hashtags {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Hashtag button — inline red text, Montserrat 700 16px/24px #D4271D */
+.kudos-card__hashtag-btn {
+  display: inline;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #d4271d;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 150ms ease;
+}
+
+.kudos-card__hashtag-btn:hover {
+  opacity: 0.8;
+}
+
+/* Action bar — flex row, justify space-between, align center, height ~56px */
+.kudos-card__actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+}
+
+/* Right side of action bar — copy link + optional view details */
+.kudos-card__actions-right {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Base action button — Montserrat 700 16px #00101A */
+.kudos-card__action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #00101a;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.kudos-card__action-btn:hover {
+  opacity: 0.7;
+}
+
+/* Heart button — color #00101A (count text color, fix #16) */
+.kudos-card__action-btn--heart {
+  color: #00101a;
+}
+
+/* View details link */
+.kudos-card__action-btn--view-details {
+  color: #00101a;
+}
+
+/* Heart icon — 32×32px; always red #D4271D (fix #17).
+   icon-heart.svg is already red — no CSS filter needed; remove gray inactive state. */
+.kudos-card__heart-icon {
+  flex-shrink: 0;
+  /* No filter: let the SVG's own #D4271D fill show through at all times */
+}
+
+/* Heart count — Montserrat 700 24px/32px #00101A (fix #16) */
+.kudos-card__heart-count {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #00101a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Copy-link action button modifier — icon dark (fix #18) */
+.kudos-card__action-btn--copy-link {
+  color: #00101a;
+}
+
+/* Copy-link icon — recolor white SVG to dark #00101A via filter (fix #18) */
+.kudos-card__copy-link-icon {
+  flex-shrink: 0;
+  filter: brightness(0);
+}
+
+/* ============================================================
+   KUDOS CARD PEOPLE — sender/receiver block
+   Design: MoMorph screen MaZUn5xHXZ, node 256:4857
+   CSS prefixes: .kudos-card-people*
+   ============================================================ */
+
+/* People row: sender block + sent-icon + receiver block
+   flex row, justify space-between, gap 24px */
+.kudos-card-people {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Person block — flex COLUMN, align center, gap 13px */
+.kudos-card-people__person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Avatar — 64×64px, border 1.87px solid #FFFFFF, rounded */
+.kudos-card-people__avatar {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1.87px solid #ffffff;
+  object-fit: cover;
+}
+
+/* Name — Montserrat 700 16px/24px #00101A, center */
+.kudos-card-people__name {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #00101a;
+  text-align: center;
+  letter-spacing: 0.15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Dept row — gap 10px, align center, justify center */
+.kudos-card-people__dept-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Department text — Montserrat 700 14px/20px #999999 */
+.kudos-card-people__dept {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  color: #999999;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+/* Title badge — CSS pill with real HTML text.
+   Background: the "Root Further" feather texture (Figma image 25e90194…, resized)
+   fills the pill, with a 50% dark-teal wash on top (per design node 3007:17528).
+   The feather sits on the left, fading to dark teal on the right; gold border,
+   radius 48px. Left padding keeps the tier text over the teal, clear of the feather. */
+.kudos-card-people__title-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 20px;
+  padding: 2px 12px;
+  border: 0.5px solid #ffea9e;
+  border-radius: 48px;
+  background-color: #092432;
+  background-image:
+    linear-gradient(0deg, rgba(9, 36, 50, 0.5), rgba(9, 36, 50, 0.5)),
+    url("/kudos/badge-bg.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* .kudos-card-people__title-badge-img — removed (Fix #9: badge PNGs replaced by CSS pill) */
+
+/* Dot separator between dept text and title badge (fix #12) */
+.kudos-card-people__dept-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #999999;
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
+/* Stars badge — REMOVED (fix #14). CSS classes left commented for reference. */
+/* .kudos-card-people__stars { ... } */
+/* .kudos-card-people__star  { ... } */
+
+/* Sent arrow — 32×32px vertically centered between person blocks.
+   Fix #11: white SVG recolored to black via CSS filter. */
+.kudos-card-people__sent-arrow {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  /* Recolor white fill → black */
+  filter: brightness(0) saturate(100%);
+}
+
+/* ============================================================
+   KUDOS GALLERY — spec C.3.6 (thumbnail row inside feed cards)
+   CSS prefixes: .kudos-gallery*
+   ============================================================ */
+
+/* Gallery row — flex, gap 16px */
+.kudos-gallery {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Thumbnail link wrapper */
+.kudos-gallery__thumb-link {
+  display: inline-block;
+  border-radius: 18px;
+  overflow: hidden;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity 150ms ease;
+}
+
+.kudos-gallery__thumb-link:hover {
+  opacity: 0.85;
+}
+
+/* Thumbnail image — 88×88px, border 1px solid #998C5F, border-radius 18px */
+.kudos-gallery__thumb {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 1px solid #998c5f;
+}
+
+/* ============================================================
+   KUDOS FILTERS — hashtag + department dropdowns (spec B.1.1/B.1.2)
+   CSS prefixes: .kudos-filters*, .kudos-filter*
+   ============================================================ */
+
+/* Filters row — gap 12px */
+.kudos-filters {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Filter button — Fix #4: text color #FFFFFF (was gold #FFEA9E).
+   Border #998C5F, bg rgba(255,234,158,0.10), radius 4px, padding 8px 16px. */
+.kudos-filter__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #998c5f;
+  border-radius: 4px;
+  background: rgba(255, 234, 158, 0.10);
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+  white-space: nowrap;
+}
+
+.kudos-filter__btn:hover {
+  border-color: #ffea9e;
+  background: rgba(255, 234, 158, 0.18);
+}
+
+/* Active state — gold border, text stays white (Fix #4) */
+.kudos-filter__btn--active {
+  border-color: #ffea9e;
+  color: #ffffff;
+}
+
+.kudos-filter__label {
+  pointer-events: none;
+}
+
+/* Triangle-down icon — fix #5: always gold (#FFEA9E), not the old chevron magnifier.
+   White SVG fill recolored to gold via CSS filter. */
+.kudos-filter__chevron {
+  flex-shrink: 0;
+  /* Recolor white SVG to gold #FFEA9E */
+  filter: brightness(0) saturate(100%) invert(93%) sepia(28%) saturate(700%) hue-rotate(340deg) brightness(102%);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+/* Active state — same gold tint */
+.kudos-filter__chevron--active {
+  filter: brightness(0) saturate(100%) invert(93%) sepia(28%) saturate(700%) hue-rotate(340deg) brightness(102%);
+}
+
+/* Dropdown panel — bg #0B1317  border 1px solid #2E3940  border-radius 8px */
+.kudos-filter__dropdown {
+  background-color: #0b1317 !important;
+  border: 1px solid #2e3940 !important;
+  border-radius: 8px !important;
+  padding: 4px 0;
+  min-width: 160px;
+}
+
+/* Dropdown item — Montserrat 400 14px/20px #FFFFFF  padding 8px 16px */
+.kudos-filter__item {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #ffffff !important;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.kudos-filter__item:hover,
+.kudos-filter__item:focus {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Active item — color #FFEA9E */
+.kudos-filter__item--active {
+  color: #ffea9e !important;
+  font-weight: 700;
+}
+
+/* ============================================================
+   Responsive — Kudos Highlight / Card / Filters
+   Artboard: 1440px
+   ============================================================ */
+
+@media (max-width: 1280px) {
+  .kudos-highlight__header {
+    padding: 0 80px;
+  }
+
+  .kudos-highlight__empty {
+    padding: 48px 80px;
+  }
+
+}
+
+@media (max-width: 1024px) {
+  .kudos-highlight {
+    padding: 64px 0 48px;
+  }
+
+  .kudos-highlight__header {
+    padding: 0 40px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .kudos-highlight__title {
+    font-size: 42px;
+    line-height: 52px;
+  }
+
+  .kudos-highlight__arrow--prev {
+    left: 6%;
+  }
+
+  .kudos-highlight__arrow--next {
+    right: 6%;
+  }
+}
+
+@media (max-width: 768px) {
+  .kudos-highlight__header {
+    padding: 0 24px;
+    margin-bottom: 32px;
+  }
+
+  .kudos-highlight__subtitle {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .kudos-highlight__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .kudos-highlight__empty {
+    padding: 32px 24px;
+  }
+
+  .kudos-highlight__page-current {
+    font-size: 34px;
+  }
+
+  .kudos-highlight__page-total {
+    font-size: 22px;
+  }
+
+  .kudos-card-people__person {
+    gap: 8px;
+  }
+
+  .kudos-card-people__avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .kudos-highlight__arrow--prev {
+    left: 2%;
+  }
+
+  .kudos-highlight__arrow--next {
+    right: 2%;
+  }
+}
+
+@media (max-width: 480px) {
+  .kudos-highlight {
+    padding: 48px 0 32px;
+  }
+
+  .kudos-highlight__header {
+    padding: 0 16px;
+  }
+
+  .kudos-highlight__title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .kudos-card--feed {
+    padding: 24px 16px 12px 16px;
+  }
+
+  .kudos-card--highlight {
+    padding: 16px 12px 12px 12px;
+  }
+}
+
+/* ============================================================
+   Kudos Spotlight — section wrapper + header
+   Design: MoMorph screen MaZUn5xHXZ spec B.6 / B.7
+   ============================================================ */
+
+/* Section outer wrapper */
+.kudos-spotlight {
+  width: 100%;
+  background-color: #00101a;
+  padding: 80px 0 64px;
+}
+
+/* Section header — mirrors .kudos-highlight__header exactly:
+   flex-column, max-width 1440px, margin 0 auto 48px, padding 0 144px.
+   Subtitle gets a full-width border-bottom divider (#2E3940 1px) + pb 16px,
+   then the title follows with margin-top 16px. */
+.kudos-spotlight__header {
+  display: flex;
+  flex-direction: column;
+  max-width: 1440px;
+  margin: 0 auto 48px;
+  padding: 0 144px;
+}
+
+/* "Sun* Annual Awards 2025" subtitle — Montserrat 700 24/32 #FFFFFF.
+   border-bottom is the full-width divider between subtitle and title. */
+.kudos-spotlight__subtitle {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffffff;
+  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2e3940;
+}
+
+/* "SPOTLIGHT BOARD" title — Montserrat 700 57/64 #FFEA9E letter-spacing -0.25px */
+.kudos-spotlight__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 57px;
+  line-height: 64px;
+  letter-spacing: -0.25px;
+  color: #ffea9e;
+  margin: 16px 0 0;
+}
+
+/* ============================================================
+   Kudos Spotlight — dark rounded canvas (spec B.7)
+   ============================================================ */
+
+/* Board container: same content-width as the highlight header (1440-2×144=1152px).
+   Background: spotlight-bg.png feather texture + dark overlay for readability. */
+.kudos-spotlight__board {
+  position: relative;
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+  min-height: 548px;
+  border: 1px solid #998c5f;
+  border-radius: 47.14px;
+  /* Feather texture anchored LEFT, with a #000000B2 (black 70%) wash on top for
+     readability. Both are the board's BACKGROUND, so they sit behind all child
+     content (words/count/search/etc.) — the words are never covered. */
+  background-image:
+    linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+    url("/kudos/spotlight-bg.png");
+  background-size: cover;
+  background-position: left;
+  overflow: hidden;
+}
+
+/* Loading skeleton */
+.kudos-spotlight__board--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kudos-spotlight__skeleton {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.04) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 75%
+  );
+  background-size: 400% 100%;
+  animation: kudos-spotlight-shimmer 1.6s infinite;
+}
+
+@keyframes kudos-spotlight-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* Empty state */
+.kudos-spotlight__board--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kudos-spotlight__empty-msg {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* .kudos-spotlight__feather / __feather-img removed — feather texture is now
+   the board's CSS background-image (spotlight-bg.png) with a dark overlay. */
+
+/* ============================================================
+   Kudos Spotlight — count label (top-center)
+   ============================================================ */
+
+/* Centered count wrapper — sits above the canvas content */
+.kudos-spotlight__count-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding-top: 18px;
+  pointer-events: none;
+}
+
+/* "388 KUDOS" big label — design node B.7.1: Montserrat 700 36px/44px */
+.kudos-spotlight__count {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 44px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Kudos Spotlight — search bar (top-left)
+   ============================================================ */
+
+/* Search pill — absolutely positioned top-left, 220px wide */
+.kudos-spotlight__search-wrap {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  width: 220px;
+}
+
+.kudos-spotlight__search-icon {
+  position: absolute;
+  left: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.kudos-spotlight__search {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid #998c5f;
+  border-radius: 20px;
+  padding: 6px 10px 6px 30px;
+  font-size: 12px;
+  /* #FFEA9E1A — faint gold at ~10% opacity for typed text */
+  color: rgba(255, 234, 158, 0.10);
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.kudos-spotlight__search::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.kudos-spotlight__search:focus {
+  border-color: #998c5f;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ============================================================
+   Kudos Spotlight — expand/toggle button (bottom-right)
+   ============================================================ */
+
+/* Expand/toggle button — design node B.7.2: 30×30px, bottom-right 16px inset */
+.kudos-spotlight__expand-btn {
+  position: absolute;
+  bottom: 32px;
+  right: 32px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.kudos-spotlight__expand-btn:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.kudos-spotlight__expand-btn--active {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ============================================================
+   Kudos Spotlight — canvas + node labels
+   ============================================================ */
+
+/* Inner canvas: full size, relative for absolute children */
+.kudos-spotlight__canvas {
+  position: relative;
+  width: 1200px;
+  height: 560px;
+}
+
+/* Individual name node — position + rotation set via inline style by d3-cloud */
+.kudos-spotlight__node {
+  position: absolute;
+  cursor: default;
+  user-select: none;
+}
+
+.kudos-spotlight__node-name {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  /* font-size intentionally omitted — d3-cloud sets it per-word via inline style
+     on the parent .kudos-spotlight__node so it inherits correctly */
+  font-weight: 500;
+  color: #8a97a0;
+  white-space: nowrap;
+  transition: color 0.15s;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.kudos-spotlight__node:hover .kudos-spotlight__node-name {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Highlighted node — rendered in red, bolder; font-size comes from d3-cloud */
+.kudos-spotlight__node--highlighted .kudos-spotlight__node-name {
+  color: #d4271d;
+  font-weight: 700;
+}
+
+.kudos-spotlight__node--highlighted:hover .kudos-spotlight__node-name {
+  color: #e84040;
+}
+
+/* Tooltip shown on hover */
+.kudos-spotlight__tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 20, 25, 0.95);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 8px;
+  padding: 8px 12px;
+  min-width: 140px;
+  text-align: center;
+  z-index: 20;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.kudos-spotlight__tooltip-name {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 2px;
+  white-space: nowrap;
+}
+
+.kudos-spotlight__tooltip-time {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Kudos Spotlight — recent-received list (bottom-left)
+   ============================================================ */
+
+.kudos-spotlight__recent {
+  position: absolute;
+  bottom: 20px;
+  left: 16px;
+  z-index: 5;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 360px;
+}
+
+.kudos-spotlight__recent-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.kudos-spotlight__recent-time {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kudos-spotlight__recent-text {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   Kudos Spotlight — responsive
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .kudos-spotlight__header {
+    padding: 0 48px;
+  }
+
+  .kudos-spotlight__title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .kudos-spotlight__board {
+    min-height: 440px;
+  }
+
+  .kudos-spotlight__canvas {
+    width: 900px;
+    height: 440px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kudos-spotlight__header {
+    padding: 0 24px;
+  }
+
+  .kudos-spotlight__title {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .kudos-spotlight__board {
+    min-height: 360px;
+    border-radius: 24px;
+  }
+
+  .kudos-spotlight__canvas {
+    width: 700px;
+    height: 360px;
+  }
+
+  .kudos-spotlight__count {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .kudos-spotlight__search-wrap {
+    width: 160px;
+  }
+
+  .kudos-spotlight__recent {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .kudos-spotlight__header {
+    padding: 0 16px;
+  }
+
+  .kudos-spotlight__board {
+    min-height: 300px;
+  }
+
+  .kudos-spotlight__canvas {
+    width: 560px;
+    height: 300px;
+  }
+}
+
+/* ============================================================
+   ALL KUDOS SECTION — spec C / C.1 (MoMorph MaZUn5xHXZ)
+   CSS prefixes: .kudos-all*
+   ============================================================ */
+
+/* Section wrapper — full width, dark bg */
+.kudos-all {
+  width: 100%;
+  background-color: #00101a;
+  padding: 80px 0 120px;
+}
+
+/* Section header — subtitle + title (spec C.1).
+   Mirrors .kudos-spotlight__header: subtitle gets a full-width border-bottom
+   divider (#2E3940 1px) + pb 16px, then the title follows with margin-top 16px. */
+.kudos-all__header {
+  max-width: 1440px;
+  margin: 0 auto 48px;
+  padding: 0 144px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtitle — "Sun* Annual Awards 2025"
+   Montserrat 700 24px/32px #FFFFFF.
+   border-bottom is the full-width divider between subtitle and title. */
+.kudos-all__subtitle {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffffff;
+  margin: 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #2e3940;
+}
+
+/* Title — "ALL KUDOS"
+   Montserrat 700 57px/64px #FFEA9E letter-spacing -0.25px */
+.kudos-all__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 57px;
+  line-height: 64px;
+  letter-spacing: -0.25px;
+  color: #ffea9e;
+  margin: 16px 0 0;
+}
+
+/* Body layout: feed column + sidebar column */
+.kudos-all__body {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 144px;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+/* Feed column — takes remaining space */
+.kudos-all__feed {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Sidebar — phase-06 placeholder, fixed width */
+.kudos-all__sidebar {
+  flex-shrink: 0;
+  width: 320px;
+}
+
+/* ============================================================
+   KUDOS FEED — spec C.2/C.3 (client island)
+   CSS prefixes: .kudos-feed*
+   ============================================================ */
+
+/* Feed container */
+.kudos-feed {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empty state */
+.kudos-feed--empty {
+  padding: 48px 0;
+}
+
+.kudos-feed__empty-text {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #8a97a0;
+  text-align: center;
+  margin: 0;
+}
+
+/* List — semantic ul, no default list styles */
+.kudos-feed__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Individual feed item */
+.kudos-feed__item {
+  display: block;
+}
+
+/* Sentinel div — 1px tall, invisible trigger for IntersectionObserver */
+.kudos-feed__sentinel {
+  height: 1px;
+  margin-top: 8px;
+}
+
+/* Loading indicator — pulsing dot row */
+.kudos-feed__loading {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+  gap: 6px;
+}
+
+.kudos-feed__loading::after {
+  content: "•••";
+  color: #8a97a0;
+  font-size: 20px;
+  letter-spacing: 4px;
+  animation: kudos-feed-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes kudos-feed-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+
+/* ============================================================
+   Responsive — All Kudos + Feed + Gallery
+   Artboard: 1440px
+   ============================================================ */
+
+@media (max-width: 1280px) {
+  .kudos-all__header {
+    padding: 0 80px;
+  }
+
+  .kudos-all__body {
+    padding: 0 80px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .kudos-all {
+    padding: 64px 0 96px;
+  }
+
+  .kudos-all__header {
+    padding: 0 40px;
+    margin-bottom: 36px;
+  }
+
+  .kudos-all__title {
+    font-size: 42px;
+    line-height: 52px;
+  }
+
+  .kudos-all__body {
+    padding: 0 40px;
+    flex-direction: column;
+  }
+
+  .kudos-all__sidebar {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .kudos-all {
+    padding: 48px 0 72px;
+  }
+
+  .kudos-all__header {
+    padding: 0 24px;
+    margin-bottom: 28px;
+  }
+
+  .kudos-all__subtitle {
+    font-size: 18px;
+    line-height: 24px;
+  }
+
+  .kudos-all__title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .kudos-all__body {
+    padding: 0 24px;
+  }
+
+  .kudos-gallery__thumb {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (max-width: 480px) {
+  .kudos-all__header {
+    padding: 0 16px;
+  }
+
+  .kudos-all__title {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .kudos-all__body {
+    padding: 0 16px;
+  }
+
+  .kudos-gallery__thumb {
+    width: 64px;
+    height: 64px;
+  }
+}
+
+/* ============================================================
+   KUDOS SIDEBAR — spec D (screen MaZUn5xHXZ)
+   CSS prefixes: .kudos-sidebar*
+   ============================================================ */
+
+/* Sidebar wrapper — sticky top, NOT scrollable (only the leaderboard list
+   scrolls independently; see .kudos-leaderboard__list below). */
+.kudos-sidebar {
+  flex-shrink: 0;
+  width: 320px;
+  position: sticky;
+  top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ============================================================
+   KUDOS STATS — spec D.1
+   CSS prefixes: .kudos-stats*
+   ============================================================ */
+
+/* Stats card — spec D.1: dark container #00070C, gold hairline border #998C5F, r17 */
+.kudos-stats {
+  background-color: #00070c;
+  border: 1px solid #998c5f;
+  border-radius: 17px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Stat list — no default list styles */
+.kudos-stats__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Single stat row */
+.kudos-stats__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Stat label — Montserrat 700 15px/22px #ffffff (spec D.1: white, bold) */
+.kudos-stats__label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22px;
+  color: #ffffff;
+}
+
+/* Trailing colon after every stat label (spec D.1: "...nhận được:") — kept
+   presentational so i18n strings + the list aria-label stay punctuation-free. */
+.kudos-stats__label::after {
+  content: ":";
+}
+
+/* Stat value — Montserrat 700 24px/32px #ffea9e (spec D.1: gold, prominent) */
+.kudos-stats__value {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #ffea9e;
+  flex-shrink: 0;
+}
+
+/* Divider between group-1 and group-2 rows — spec D.1.5 #2E3940 */
+.kudos-stats__divider {
+  border: none;
+  border-top: 1px solid #2e3940;
+  margin: 0;
+}
+
+/* "Mở quà" button — D.1.8: pale-gold #FFEA9E fill, dark navy label, inert */
+.kudos-stats__open-gift {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  background-color: #ffea9e;
+  border: none;
+  border-radius: 8px;
+  cursor: default;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 20px;
+  color: #00101a;
+  pointer-events: none;
+}
+
+.kudos-stats__gift-icon {
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   KUDOS LEADERBOARD — spec D.3
+   CSS prefixes: .kudos-leaderboard*
+   ============================================================ */
+
+/* Leaderboard container — spec D.3: bordered card matching the stats card */
+.kudos-leaderboard {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: #00070c;
+  border: 1px solid #998c5f;
+  border-radius: 17px;
+  padding: 24px 16px 24px 24px;
+}
+
+/* Section title — Montserrat 700 16px/22px #ffea9e, centered (spec D.3.1) */
+.kudos-leaderboard__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0.5px;
+  color: #ffea9e;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+}
+
+/* Empty state */
+.kudos-leaderboard__empty {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  color: #8a97a0;
+  margin: 0;
+}
+
+/* Leaderboard list — no default styles. Independent scroll: the title stays
+   fixed while the 10 rows scroll within the card (spec D.3 vertical scrollbar). */
+.kudos-leaderboard__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #998c5f transparent;
+}
+
+.kudos-leaderboard__list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.kudos-leaderboard__list::-webkit-scrollbar-thumb {
+  background-color: #998c5f;
+  border-radius: 2px;
+}
+
+/* Single row: avatar + info */
+.kudos-leaderboard__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Avatar presentational link */
+.kudos-leaderboard__avatar-link {
+  flex-shrink: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* Circular avatar — spec D.3.2: white hairline ring */
+.kudos-leaderboard__avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ffffff;
+}
+
+/* Name + description column */
+.kudos-leaderboard__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* Member name link — Montserrat 700 16px/22px #ffea9e gold (spec D.3.2) */
+.kudos-leaderboard__name {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 22px;
+  color: #ffea9e;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* Reward description — Montserrat 600 13px/18px #ffffff white (spec D.3.2) */
+.kudos-leaderboard__desc {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================================
+   Responsive — Sidebar (stacks on mobile, covered by kudos-all breakpoints)
+   ============================================================ */
+
+@media (max-width: 1024px) {
+  .kudos-sidebar {
+    width: 100%;
+    max-height: none;
+    position: static;
+    overflow-y: visible;
+  }
+}
+
+
+/* ============================================================
+   Create Kudos Dialog — MoMorph node 520:11647 "Viết KUDO"
+   Screen ihQ26W78P2 (fileKey 9ypp4enmFmdK3YAFJLIu6C)
+   Palette: cream #FFF8E1, gold border #998C5F, accent #FFEA9E
+   Design: 752px wide, padding 40px, radius 24px
+   ============================================================ */
+
+/* Override shadcn DialogContent for the cream modal */
+.create-kudos-dialog[data-slot="dialog-content"] {
+  background-color: #fff8e1;
+  border: 1px solid #998c5f;
+  border-radius: 24px;
+  padding: 40px;
+  max-width: 752px;
+  width: calc(100% - 2rem);
+  max-height: 90vh;
+  overflow-y: auto;
+  gap: 0;
+  /* Custom scrollbar — matches the rules drawer (thin taupe thumb). */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(153, 140, 95, 0.4) transparent;
+}
+
+.create-kudos-dialog[data-slot="dialog-content"]::-webkit-scrollbar {
+  width: 4px;
+}
+
+.create-kudos-dialog[data-slot="dialog-content"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.create-kudos-dialog[data-slot="dialog-content"]::-webkit-scrollbar-thumb {
+  background-color: rgba(153, 140, 95, 0.4);
+  border-radius: 2px;
+}
+
+/* Modal heading — Montserrat 700 32px/40px #00101A centered */
+.create-kudos-dialog__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: 40px;
+  color: #00101a;
+  text-align: center;
+  letter-spacing: 0;
+  margin-bottom: 32px;
+}
+
+/* Form: flex column, gap 24px between field groups */
+.create-kudos-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Field group wrapper */
+.create-kudos-dialog__field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Field row — label + controls inline */
+.create-kudos-dialog__field-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* A bare input placed directly in a field row fills the column beside the label. */
+.create-kudos-dialog__field-row > .create-kudos-dialog__input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Compact label — hugs its control (16px row gap) instead of the fixed column.
+   Used by Hashtag/Image rows where the design places the control right after. */
+.create-kudos-dialog__label--compact {
+  min-width: 0;
+}
+
+/* Section label — Montserrat 700 22px/28px #00101A.
+   Fixed-width column so every field's input/control lines up on the same x. */
+.create-kudos-dialog__label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  color: #00101a;
+  letter-spacing: 0;
+  white-space: nowrap;
+  min-width: 150px;
+  flex-shrink: 0;
+}
+
+/* Required asterisk — red #CF1322 */
+.create-kudos-dialog__required {
+  color: #cf1322;
+  margin-left: 2px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+/* Text input — border 1px #998C5F, bg #FFF, radius 8px, padding 16px 24px
+   Montserrat 700 16px/24px letter-spacing 0.15px */
+.create-kudos-dialog__input {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #00101a;
+  background: #fff;
+  border: 1px solid #998c5f;
+  border-radius: 8px;
+  padding: 16px 24px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.create-kudos-dialog__input::placeholder {
+  color: #999999;
+}
+
+.create-kudos-dialog__input:focus {
+  border-color: #ffea9e;
+  box-shadow: 0 0 0 2px rgba(255, 234, 158, 0.4);
+}
+
+.create-kudos-dialog__input--full {
+  width: 100%;
+}
+
+/* Hint text rows — Montserrat 700 16px color #999999 */
+.create-kudos-dialog__hint-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.create-kudos-dialog__hint {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #999999;
+}
+
+/* Title hints align under the input column (not under the label). */
+.create-kudos-dialog__hint-group--indent {
+  margin-left: 166px;
+}
+
+/* Mention hint under the editor — centered + dark (mms_D.1). */
+.create-kudos-dialog__hint--center {
+  display: block;
+  text-align: center;
+  color: #00101a;
+}
+
+/* Error message — red inline */
+.create-kudos-dialog__error {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #cf1322;
+}
+
+/* ── Recipient Select ── */
+
+.create-kudos-dialog__recipient-wrap {
+  position: relative;
+}
+
+.create-kudos-dialog__input-row {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #998c5f;
+  border-radius: 8px;
+  padding: 16px 24px;
+  cursor: text;
+  gap: 8px;
+}
+
+.create-kudos-dialog__input-row .create-kudos-dialog__input {
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  flex: 1;
+  background: transparent;
+  font-size: 16px;
+}
+
+.create-kudos-dialog__input-row .create-kudos-dialog__input:focus {
+  box-shadow: none;
+}
+
+/* Recipient control cell — fills the row beside the label; anchors dropdown. */
+.create-kudos-dialog__recipient-wrap {
+  position: relative;
+  flex: 1;
+}
+
+/* Input + dropdown-caret box: the caret sits INSIDE the input box, right-aligned. */
+.create-kudos-dialog__input-row {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.create-kudos-dialog__input-row .create-kudos-dialog__input {
+  width: 100%;
+  padding-right: 52px;
+}
+
+.create-kudos-dialog__input-icon {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #998c5f;
+  pointer-events: none;
+}
+
+/* Selected member chip */
+.create-kudos-dialog__recipient-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffea9e;
+  border: 1px solid #998c5f;
+  border-radius: 8px;
+  padding: 10px 16px;
+  width: fit-content;
+}
+
+.create-kudos-dialog__recipient-chip-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.create-kudos-dialog__recipient-chip-name {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #00101a;
+}
+
+.create-kudos-dialog__recipient-chip-clear {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: #998c5f;
+  transition: color 0.15s ease;
+}
+
+.create-kudos-dialog__recipient-chip-clear:hover {
+  color: #cf1322;
+}
+
+/* Autocomplete dropdown */
+.create-kudos-dialog__dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #998c5f;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.create-kudos-dialog__dropdown--mention {
+  min-width: 220px;
+  right: auto;
+}
+
+.create-kudos-dialog__dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #00101a;
+  transition: background 0.1s ease;
+}
+
+.create-kudos-dialog__dropdown-item:hover {
+  background: #fff8e1;
+}
+
+.create-kudos-dialog__dropdown-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.create-kudos-dialog__dropdown-empty {
+  padding: 12px 16px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 14px;
+  color: #999999;
+}
+
+/* ── Rich-text toolbar (mms_C_Chức năng) ── */
+
+/* Toolbar + editor are one connected box — no gap between them. */
+.create-kudos-dialog__editor-box {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Insert-link modal — anchored card over the editor (replaces window.prompt). */
+/* "Thêm đường dẫn" modal — its own Radix Dialog layer (screen OyDLDuSGEa).
+   Cream card; shadcn DialogContent handles centering/portal/overlay. */
+.create-kudos-dialog__link-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: min(620px, 92vw);
+  max-width: 620px;
+  background: #fdf8e3;
+  border: none;
+  border-radius: 24px;
+  padding: 32px;
+}
+
+.create-kudos-dialog__link-modal-title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  color: #00101a;
+}
+
+.create-kudos-dialog__link-modal-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+
+.create-kudos-dialog__link-modal-label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  color: #00101a;
+  min-width: 84px;
+  flex-shrink: 0;
+}
+
+.create-kudos-dialog__link-modal-row .create-kudos-dialog__input {
+  flex: 1;
+  min-width: 0;
+}
+
+.create-kudos-dialog__link-modal-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.create-kudos-dialog__link-modal-actions .create-kudos-dialog__btn--cancel {
+  flex: 0 0 auto;
+}
+
+.create-kudos-dialog__link-modal-actions .create-kudos-dialog__btn--submit {
+  flex: 1;
+}
+
+.create-kudos-dialog__toolbar {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  border: 1px solid #998c5f;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.create-kudos-dialog__toolbar-left {
+  display: flex;
+  flex-direction: row;
+}
+
+/* Community-standards link fills the remaining toolbar width and centers. */
+.create-kudos-dialog__community-link-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Toolbar B / I / S are styled LETTERS (per design), not icon glyphs. */
+.create-kudos-dialog__toolbar-letter {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: #00101a;
+}
+
+.create-kudos-dialog__toolbar-letter--italic {
+  font-style: italic;
+}
+
+.create-kudos-dialog__toolbar-letter--strike {
+  text-decoration: line-through;
+}
+
+/* Toolbar SVG icons (design assets, varying aspect ratios). brightness(0) keeps
+   the black #00101A glyphs black and recolors the white link icon to black. */
+.create-kudos-dialog__toolbar-icon {
+  width: auto;
+  height: 17px;
+  filter: brightness(0);
+}
+
+/* Each toolbar button: 40×40px, border-right 1px #998C5F */
+.create-kudos-dialog__toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 10px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #998c5f;
+  cursor: pointer;
+  color: #00101a;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.create-kudos-dialog__toolbar-btn:hover {
+  background: rgba(255, 234, 158, 0.3);
+}
+
+/* Active formatting at the caret — highlight the matching toolbar button. */
+.create-kudos-dialog__toolbar-btn--active,
+.create-kudos-dialog__toolbar-btn--active:hover {
+  background: #e0d8bd;
+}
+
+.create-kudos-dialog__toolbar-btn:active {
+  background: #ffea9e;
+}
+
+/* "Tiêu chuẩn cộng đồng" link — right side, Montserrat 700 16px color #E46060 */
+.create-kudos-dialog__community-link {
+  align-self: center;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #e46060;
+  text-decoration: underline;
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+.create-kudos-dialog__community-link:hover {
+  text-decoration: none;
+}
+
+/* Editor surface — border on 3 sides (top handled by toolbar), min 200px */
+.create-kudos-dialog__editor-wrap {
+  position: relative;
+  min-height: 200px;
+}
+
+.create-kudos-dialog__editor {
+  width: 100%;
+  min-height: 200px;
+  background: #fff;
+  border: 1px solid #998c5f;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 16px 24px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 32px;
+  color: #00101a;
+  outline: none;
+  overflow-y: auto;
+}
+
+.create-kudos-dialog__editor:focus {
+  border-color: #ffea9e;
+  box-shadow: 0 0 0 2px rgba(255, 234, 158, 0.4);
+}
+
+/* Placeholder overlay — shown when editor is empty */
+.create-kudos-dialog__editor-placeholder {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  right: 24px;
+  pointer-events: none;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 32px;
+  color: #999999;
+  letter-spacing: 0.15px;
+}
+
+/* Mention span style inside editor */
+.create-kudos-dialog__editor [data-mention],
+.kudos-card__content [data-mention] {
+  color: #cf1322;
+  font-weight: 700;
+}
+
+/* Restore list + quote rendering: Tailwind's preflight resets ol/ul to
+   list-style:none/padding:0, which made insertOrderedList "do nothing" visually
+   even though the <ol><li> was created. Applies in the editor AND the card. */
+.create-kudos-dialog__editor ol,
+.kudos-card__content ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+  margin: 0.25em 0;
+}
+
+.create-kudos-dialog__editor ul,
+.kudos-card__content ul {
+  list-style: disc;
+  padding-left: 1.5em;
+  margin: 0.25em 0;
+}
+
+.create-kudos-dialog__editor blockquote,
+.kudos-card__content blockquote {
+  border-left: 3px solid oklch(87.2% 0.01 258.338);
+  padding-left: 12px;
+  margin: 0.25em 0;
+  font-style: italic;
+  color: oklch(44.6% 0.03 256.802);
+}
+
+/* Inline links inside the editor (and rendered card content). */
+.create-kudos-dialog__editor a,
+.kudos-card__content a {
+  color: #193cb8;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ── Hashtag chips (mms_E_Frame 536) ── */
+
+.create-kudos-dialog__chips-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.create-kudos-dialog__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #998c5f;
+  border-radius: 8px;
+  padding: 16px 8px 16px 16px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #00101a;
+}
+
+.create-kudos-dialog__chip-remove {
+  width: 14px;
+  height: 14px;
+  box-sizing: content-box;
+  padding: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #998c5f;
+  transition: color 0.15s ease;
+}
+
+.create-kudos-dialog__chip-remove:hover {
+  color: #cf1322;
+}
+
+/* "+ Hashtag" / "+ Image" add button — icon left, label + "Tối đa 5" note stacked right. */
+.create-kudos-dialog__add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #998c5f;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  color: #00101a;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.create-kudos-dialog__add-btn:hover {
+  background: #fff8e1;
+}
+
+.create-kudos-dialog__add-btn-labels {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+}
+
+.create-kudos-dialog__add-btn-title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  color: #00101a;
+}
+
+/* "Tối đa 5" note — small grey, inside the add button under the label. */
+.create-kudos-dialog__max-note {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  color: #999999;
+  white-space: nowrap;
+}
+
+/* ── Hashtag dropdown (design: MoMorph screen p9zO-c4a4x) ── */
+
+/* Relative wrapper so the dropdown anchors under the "+ Hashtag" button. */
+.create-kudos-dialog__hashtag-anchor {
+  position: relative;
+}
+
+/* Dark panel: bg #00070C, border 1px #998C5F, radius 8px, 6px padding, 318px wide. */
+.create-kudos-dialog__hashtag-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 50;
+  width: 318px;
+  background: #00070c;
+  border: 1px solid #998c5f;
+  border-radius: 8px;
+  padding: 6px;
+  list-style: none;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Each row: 40px tall, 16px horizontal padding, flex row, items centered. */
+.create-kudos-dialog__hashtag-dropdown-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.create-kudos-dialog__hashtag-dropdown-row:hover:not(.create-kudos-dialog__hashtag-dropdown-row--disabled) {
+  background: rgba(255, 234, 158, 0.12);
+}
+
+/* Selected row: gold tint (matches Figma rgba(255,234,158,0.2)). */
+.create-kudos-dialog__hashtag-dropdown-row--selected {
+  background: rgba(255, 234, 158, 0.20);
+}
+
+.create-kudos-dialog__hashtag-dropdown-row--selected:hover {
+  background: rgba(255, 234, 158, 0.28);
+}
+
+/* Disabled (max reached, row not selected): muted, no pointer. */
+.create-kudos-dialog__hashtag-dropdown-row--disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Label: Montserrat 700 16px white, left side. */
+.create-kudos-dialog__hashtag-dropdown-label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #ffffff;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Check-circle icon: white, 24×24, right side. */
+.create-kudos-dialog__hashtag-dropdown-check {
+  width: 24px;
+  height: 24px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* ── Image uploader (mms_F_Frame 537) ── */
+
+.create-kudos-dialog__images-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+/* Image tile: 80×80px, border 1px #998C5F, radius 18px, relative for remove btn */
+.create-kudos-dialog__image-tile {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border: 1px solid #998c5f;
+  border-radius: 18px;
+  overflow: visible;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.create-kudos-dialog__image-thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 4px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Remove button: 20×20px red circle, top-right corner */
+.create-kudos-dialog__image-remove {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #d4271d;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  padding: 0;
+  transition: background 0.15s ease;
+}
+
+.create-kudos-dialog__image-remove:hover {
+  background: #b01e16;
+}
+
+/* ── Anonymous toggle (mms_G) ── */
+
+.create-kudos-dialog__anonymous-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.create-kudos-dialog__anonymous-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Checkbox: 24×24px, border 1px #999, bg #FFF, radius 4px */
+.create-kudos-dialog__checkbox {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  border: 1px solid #999999;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.create-kudos-dialog__checkbox:checked {
+  background: #ffea9e;
+  border-color: #998c5f;
+}
+
+.create-kudos-dialog__checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 7px;
+  width: 6px;
+  height: 10px;
+  border: 2px solid #00101a;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.create-kudos-dialog__checkbox:focus-visible {
+  outline: 2px solid #ffea9e;
+  outline-offset: 2px;
+}
+
+/* Anonymous label text — Montserrat 700 22px color #999999 */
+.create-kudos-dialog__anonymous-label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  color: #999999;
+  cursor: pointer;
+}
+
+.create-kudos-dialog__input--anonymous {
+  margin-top: 4px;
+}
+
+/* ── Footer buttons (mms_H_Frame 538) ── */
+
+.create-kudos-dialog__footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+/* Base button */
+.create-kudos-dialog__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 40px;
+  border-radius: 4px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+/* Icon to the right of the button label (Hủy ✕ / Gửi ▷). */
+.create-kudos-dialog__btn-icon {
+  flex-shrink: 0;
+}
+
+/* icon-sent.svg ships with a white fill — recolor it black for the submit button
+   (same technique as kudos-card-people__sent-arrow). */
+.create-kudos-dialog__btn--submit .create-kudos-dialog__btn-icon {
+  filter: brightness(0) saturate(100%);
+}
+
+/* "Hủy" — outline, bg rgba(255,234,158,0.10) */
+.create-kudos-dialog__btn--cancel {
+  background: rgba(255, 234, 158, 0.1);
+  border: 1px solid #998c5f;
+  color: #00101a;
+}
+
+.create-kudos-dialog__btn--cancel:hover {
+  background: rgba(255, 234, 158, 0.25);
+}
+
+/* "Gửi" — yellow primary bg #FFEA9E, radius 8px, flex 1 */
+.create-kudos-dialog__btn--submit {
+  flex: 1;
+  background: #ffea9e;
+  border: none;
+  color: #00101a;
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.create-kudos-dialog__btn--submit:hover:not(:disabled) {
+  background: #ffe066;
+}
+
+.create-kudos-dialog__btn--submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Anonymous avatar placeholder ── */
+.kudos-card-people__avatar--anon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #998c5f;
+  border: 1.87px solid #fff;
+}
+
+/* ── Responsive ── */
+@media (max-width: 800px) {
+  .create-kudos-dialog[data-slot="dialog-content"] {
+    padding: 24px 16px;
+    max-width: 100%;
+  }
+
+  .create-kudos-dialog__title {
+    font-size: 22px;
+    line-height: 30px;
+    margin-bottom: 20px;
+  }
+
+  .create-kudos-dialog__label {
+    font-size: 18px;
+    min-width: 0;
+  }
+
+  .create-kudos-dialog__field-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .create-kudos-dialog__hint-group--indent {
+    margin-left: 0;
+  }
+
+  .create-kudos-dialog__footer {
+    flex-direction: column;
+  }
+
+  .create-kudos-dialog__btn--submit {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   Rules Drawer — MoMorph node 3204:6052 "Thể Lệ"
+   Screen b1Filzi9i6 (fileKey 9ypp4enmFmdK3YAFJLIu6C)
+   Panel: 553px wide, full-height, bg rgba(0,7,12,1)
+   Scrim: bg rgba(0,16,26,1), right-docked
+   ============================================================ */
+
+/* Override shadcn DialogContent as a right-docked drawer */
+.rules-drawer[data-slot="dialog-content"] {
+  /* Positioning: right edge, full height */
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  transform: none;
+  /* Dimensions: panel is 553px wide from MoMorph node 3204:6052 */
+  width: 553px;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  /* Panel bg from node 3204:6052 backgroundColor */
+  background-color: rgba(0, 7, 12, 1);
+  border: none;
+  border-radius: 0;
+  /* Padding: 24px 40px 40px 40px from node 3204:6052.
+     Right padding is 0 so the scroll container (.rules-drawer__content) reaches
+     the panel's right edge — its scrollbar then sits flush to the dialog edge.
+     The 40px right inset is re-applied to the content + footer instead. */
+  padding: 24px 0 40px 40px;
+  /* Layout: flex col, space-between to pin footer */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0;
+  /* Scrollable content area handled by inner container */
+  overflow: hidden;
+}
+
+/* Slide animations — scoped to data-state so they override Radix/shadcn's
+   default zoom-in-95/zoom-out-95 utilities (higher specificity wins). */
+.rules-drawer[data-slot="dialog-content"][data-state="open"] {
+  animation: rules-drawer-slide-in 250ms ease;
+}
+
+.rules-drawer[data-slot="dialog-content"][data-state="closed"] {
+  animation: rules-drawer-slide-out 200ms ease;
+}
+
+@keyframes rules-drawer-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes rules-drawer-slide-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Override Radix/shadcn overlay with the scrim from node 3204:6051 */
+.rules-drawer-overlay[data-slot="dialog-overlay"] {
+  background-color: rgba(0, 16, 26, 0.85);
+}
+
+/* Scrollable content area — fills available space above the footer */
+.rules-drawer__content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  /* gap between content sections: 40px (node 3204:6052 gap) */
+  gap: 40px;
+  /* Right inset re-applied here (panel right padding is 0) so the scrollbar
+     lands on the dialog edge while text keeps its 40px inset. */
+  padding-right: 40px;
+  /* Prevent content from bleeding under footer */
+  padding-bottom: 16px;
+  /* Custom scrollbar — subtle on dark bg */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(153, 140, 95, 0.4) transparent;
+}
+
+.rules-drawer__content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.rules-drawer__content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rules-drawer__content::-webkit-scrollbar-thumb {
+  background-color: rgba(153, 140, 95, 0.4);
+  border-radius: 2px;
+}
+
+/* Title — node 3204:6055: Montserrat 700 45px/52px #FFEA9E */
+.rules-drawer__title {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 45px;
+  line-height: 52px;
+  letter-spacing: 0px;
+  color: rgba(255, 234, 158, 1);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* Section heading (Người nhận / Người gửi / Kudos Quốc Dân) */
+
+/* Receiver heading — node 3204:6132: Montserrat 700 22px/28px #FFEA9E */
+.rules-drawer__section-heading {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: 0px;
+  color: rgba(255, 234, 158, 1);
+  margin: 0;
+}
+
+/* Section intro text — node 3204:6133: Montserrat 700 16px/24px #FFFFFF justified */
+.rules-drawer__section-intro {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 1);
+  text-align: justify;
+  margin: 0;
+}
+
+/* Section wrapper — gap 16px (node 3204:6131 gap) */
+.rules-drawer__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Hero-tier list — tighter gap than the surrounding section. */
+.rules-drawer__hero-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Hero tier — node 3204:6161 / 6170 / 6179 / 6188.
+   Design: badge + range on one row; blurb below, left-aligned with the badge.
+   Badge & blurb sit at x=947 — a 20px inset from the section edge (x=927). */
+.rules-drawer__hero-tier {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding-left: 20px;
+}
+
+/* Head row — badge + range, vertically centered (badge node 3204:6163 +
+   range node 3204:6162, gap 8px from badge endX 1073 → range startX 1081). */
+.rules-drawer__hero-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Hero badge image — nodes MM_MEDIA_New/Rising/Super/Legend Hero
+   126.211px × 22px (text-label roleHint = badge pill) */
+.rules-drawer__hero-badge {
+  flex-shrink: 0;
+  height: 22px;
+  width: auto;
+  max-width: 130px;
+  border: 0.579px solid #ffea9e;
+  border-radius: 55.579px;
+  object-fit: contain;
+}
+
+/* Range text — node 3204:6162: Montserrat 700 16px/24px #FFFFFF justified */
+.rules-drawer__hero-range {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 1);
+  text-align: left;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Blurb — node 3204:6168: Montserrat 700 14px/20px #FFFFFF justified */
+.rules-drawer__hero-blurb {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: rgba(255, 255, 255, 1);
+  text-align: left;
+  margin: 0;
+}
+
+/* Collectible icons grid — 3 cols × 2 rows.
+   Design (nodes 3204:6079→6081): the icon rows are inset 48px each side
+   (24px outer + 24px inner padding) → 377px-wide rows within the 473px content,
+   3 cells space-between, 16px gap between the two rows. */
+.rules-drawer__icons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 80px);
+  justify-content: space-between;
+  column-gap: 0;
+  row-gap: 16px;
+  width: 100%;
+  padding: 0 48px;
+}
+
+/* Single collectible icon cell — flex col, align center, gap 8px
+   (node 3204:6082 layout) */
+.rules-drawer__icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 80px;
+}
+
+/* Icon circle image — 64×64px, border 2px solid #FFF, border-radius 100px */
+.rules-drawer__icon-img {
+  width: 64px;
+  height: 64px;
+  border: 2px solid rgba(255, 255, 255, 1);
+  border-radius: 100px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* Icon label — Montserrat 700 12px/16px #FFFFFF centered, letter-spacing 0.5px */
+.rules-drawer__icon-label {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 1);
+  text-align: center;
+  margin: 0;
+}
+
+/* National kudos heading — node 3204:6090: Montserrat 700 24px/32px #FFEA9E */
+.rules-drawer__national-heading {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: rgba(255, 234, 158, 1);
+  margin: 0;
+}
+
+/* National body text — node 3204:6091: Montserrat 700 16px/24px #FFFFFF justified */
+.rules-drawer__national-body {
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 1);
+  text-align: justify;
+  margin: 0;
+}
+
+/* Footer — pinned at bottom, flex row, gap 16px (node 3204:6092) */
+.rules-drawer__footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  padding-top: 16px;
+  /* Right inset re-applied (panel right padding is 0 for the scrollbar). */
+  padding-right: 40px;
+}
+
+/* "Đóng" button — node 3204:6093: outlined, border #998C5F, bg rgba(255,234,158,0.10)
+   padding 16px, border-radius 4px, gap 8px */
+.rules-drawer__btn-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid #998c5f;
+  background: rgba(255, 234, 158, 0.1);
+  border-radius: 4px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  /* White text + icon (icon inherits currentColor). */
+  color: rgba(255, 255, 255, 1);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+  flex-shrink: 0;
+}
+
+.rules-drawer__btn-close:hover {
+  background-color: rgba(255, 234, 158, 0.18);
+  border-color: #ffea9e;
+}
+
+.rules-drawer__btn-close:active {
+  background-color: rgba(255, 234, 158, 0.08);
+}
+
+/* "Viết KUDOS" button — node 3204:6094: bg #FFEA9E, width 363px, height 56px
+   padding 16px, border-radius 4px, gap 8px */
+.rules-drawer__btn-write {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  height: 56px;
+  padding: 16px;
+  background-color: rgba(255, 234, 158, 1);
+  border: none;
+  border-radius: 4px;
+  font-family: var(--font-montserrat), "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0.15px;
+  color: #00101a;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.rules-drawer__btn-write:hover {
+  box-shadow:
+    0 4px 16px rgba(255, 234, 158, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.rules-drawer__btn-write:active {
+  background-color: rgba(255, 234, 158, 0.85);
+  box-shadow: none;
+}
+
+/* Button icon — 24×24px */
+.rules-drawer__btn-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Responsive — Rules Drawer
+   At narrow viewports reduce the panel width gracefully
+   ============================================================ */
+@media (max-width: 600px) {
+  .rules-drawer[data-slot="dialog-content"] {
+    width: 100vw;
+    padding: 20px 24px 32px 24px;
+  }
+
+  .rules-drawer__title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .rules-drawer__icons-grid {
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+  }
+}

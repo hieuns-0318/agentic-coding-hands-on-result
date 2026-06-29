@@ -1,0 +1,261 @@
+{
+  "LoginPage": {
+    "welcomeLine1": "Begin your journey with SAA 2025.",
+    "welcomeLine2": "Sign in to explore!",
+    "googleButton": "LOGIN With Google",
+    "copyright": "Copyright Sun* © 2025",
+    "metaTitle": "Sign in — Sun* Annual Awards 2025"
+  },
+  "Common": {
+    "signingIn": "Signing in…",
+    "selectLanguage": "Select language",
+    "lang": {
+      "vi": "Tiếng Việt",
+      "en": "English"
+    }
+  },
+  "Homepage": {
+    "nav": {
+      "aboutSaa": "About SAA 2025",
+      "awardsInfo": "Award Information",
+      "kudos": "Sun* Kudos"
+    },
+    "hero": {
+      "comingSoon": "Coming soon",
+      "days": "DAYS",
+      "hours": "HOURS",
+      "minutes": "MINUTES",
+      "eventTimeLabel": "Date:",
+      "eventTimeValue": "26/12/2025",
+      "eventVenueLabel": "Venue:",
+      "eventVenueValue": "Âu Cơ Art Center",
+      "livestreamNote": "Live coverage via Livestream",
+      "ctaAwards": "ABOUT AWARDS",
+      "ctaKudos": "ABOUT KUDOS"
+    },
+    "rootFurther": {
+      "p1": "Facing the whirlwind changes of the AI era and ever-rising demands from clients, Sun* has chosen a capability-diversification strategy — not only striving to become elite in its core domain, but also aiming for a higher goal where every Sunner is a “problem-solver”: an expert who can tackle any challenge, craft solutions for every project, client, and societal puzzle.",
+      "p2": "Inspired by diverse capabilities, agile development and a spirit of going deeper to break through in the AI era, “Root Further” was chosen as the official theme for the Sun* Annual Awards 2025 ceremony.",
+      "p3": "Beyond its surface meaning, “Root Further” is the journey of relentlessly reaching further, planting roots deeper, and touching the hidden “geological layers” beneath — to keep existing, rising, and fuelling the ever-burning passion for value creation that defines every Sunner. Borrowing the image of roots that continuously drive deep into the earth, powerfully threading through each layer of “sediment” to absorb what is most essential, Sunners are also “absorbing” nourishment from the era and market challenges to reinvent themselves daily, expanding capabilities and powerfully “taking root” in the AI era — a completely new, complex, and unpredictable “geological stratum”, yet one that converges countless potential and opportunity.",
+      "p4": "In the face of storms, only trees with sufficiently strong roots can stand firm. An organisation built on individuals who are confident in diverse capabilities, ready to create and embrace challenges, and in command of change — is one that not only stands steady amid turbulence, but also leverages every advantage to conquer the trials of the times. More than just a name for a new chapter in the organisation’s journey, “Root Further” is also a rallying cry, encouraging each of us to dare to believe in ourselves, dare to dig deep, unlock every potential, dare to break boundaries, and dare to become the most multi-skilled and outstanding version of ourselves. Because in the age of AI, diverse capabilities and harnessing the power of the times are the essential conditions for lasting.",
+      "p5": "No one knows in advance how many mysterious “geological layers” lie hidden in the depths of technology and the modern market. What we do know is that when “Root Further” has become our foundational spirit, we will feel no fear — only excitement before any uncharted territory on the journey ahead. Because we always believe that within those boundless frontiers, countless wonders and opportunities to soar are waiting for us.",
+      "quote": "“A tree with deep roots fears no storm”",
+      "quoteAttribution": "(Cây sâu bén rễ, bão giông chẳng nề - English Proverb)"
+    },
+    "awards": {
+      "caption": "Sun* annual awards 2025",
+      "title": "Award System",
+      "subtitle": "Honouring the most outstanding individuals and teams of 2025",
+      "detailLink": "Details",
+      "topTalent": {
+        "title": "Top Talent",
+        "desc": "Honouring the top individuals who excel across every aspect"
+      },
+      "topProject": {
+        "title": "Top Project",
+        "desc": "Honouring the top projects that excel across every aspect, with outstanding revenue"
+      },
+      "topProjectLeader": {
+        "title": "Top Project Leader",
+        "desc": "Honouring the leaders who inspire and drive breakthrough projects,"
+      },
+      "bestManager": {
+        "title": "Best Manager",
+        "desc": "Honouring managers with strong management skills who lead their teams well"
+      },
+      "signatureCreator": {
+        "title": "Signature 2025 - Creator",
+        "desc": "Honouring managers with strong management skills who lead their teams well"
+      },
+      "mvp": {
+        "title": "MVP (Most Valuable Person)",
+        "desc": "Honouring managers with strong management skills who lead their teams well"
+      }
+    },
+    "kudos": {
+      "label": "An appreciation movement",
+      "title": "Sun* Kudos",
+      "descLead": "NEW AT SAA 2025.",
+      "description": "A peer recognition and appreciation initiative — rolling out for the first time in November 2025, encouraging Sunners to share recognition and thanks for colleagues on the system announced by the organising committee. It will serve as reference material for the Heads Council when selecting award recipients.",
+      "detailLink": "Details"
+    },
+    "footer": {
+      "aboutSaa": "About SAA 2025",
+      "awardsInfo": "Award Information",
+      "kudos": "Sun* Kudos",
+      "generalStandards": "General Standards",
+      "copyright": "Copyright Sun* © 2025"
+    }
+  },
+  "Kudos": {
+    "bannerTitle": "Recognition and appreciation system",
+    "inputPlaceholder": "Today, who would you like to send recognition and appreciation to?",
+    "highlightSubtitle": "Sun* Annual Awards 2025",
+    "highlightTitle": "HIGHLIGHT KUDOS",
+    "spotlightTitle": "SPOTLIGHT BOARD",
+    "allKudosTitle": "ALL KUDOS",
+    "filterHashtag": "Hashtag",
+    "filterDepartment": "Department",
+    "searchProfilePlaceholder": "Search Sunner profile",
+    "searchPlaceholder": "Search",
+    "copyLink": "Copy Link",
+    "viewDetails": "View details",
+    "copyToast": "Link copied — ready to share!",
+    "openGift": "Open Secret Box",
+    "kudosCountLabel": "{count} KUDOS",
+    "statsReceived": "Kudos you have received",
+    "statsSent": "Kudos you have sent",
+    "statsHearts": "Hearts you have received",
+    "statsSecretOpened": "Secret Boxes you have opened",
+    "statsSecretUnopened": "Secret Boxes not yet opened",
+    "leaderboardGift": "10 SUNNERS WHO RECEIVED THE LATEST GIFT",
+    "emptyKudos": "No kudos yet.",
+    "emptyData": "No data available",
+    "star1Tooltip": "This Sunner has received 10 Kudos and is on the way to becoming a star",
+    "star2Tooltip": "This Sunner has received 20 Kudos and is shining brightly",
+    "star3Tooltip": "This Sunner has received 30 Kudos — the brightest star at Sun*",
+    "panZoomTooltip": "Toggle pan and zoom"
+  },
+  "AwardInfo": {
+    "hero": {
+      "caption": "Sun* Annual Awards 2025",
+      "title": "SAA 2025 Award System"
+    },
+    "nav": {
+      "top-talent": "Top Talent",
+      "top-project": "Top Project",
+      "top-project-leader": "Top Project Leader",
+      "best-manager": "Best Manager",
+      "signature-creator": "Signature 2025 - Creator",
+      "mvp": "MVP"
+    },
+    "meta": {
+      "quantityLabel": "Number of awards:",
+      "valueLabel": "Award value:",
+      "perAward": "per award",
+      "forIndividual": "for the individual award",
+      "forTeam": "for the team award",
+      "or": "Or"
+    },
+    "items": {
+      "top-talent": {
+        "title": "Top Talent",
+        "unit": "Individuals",
+        "desc": "The Top Talent award honours all-rounded outstanding individuals — those who relentlessly affirm solid professional expertise, exceptional work performance, and consistently deliver beyond-expectation value, highly regarded by both clients and teammates. With a spirit ready to take on any mission the organisation entrusts, they are always a source of inspiration, driving motivation and creating a positive impact on the whole team."
+      },
+      "top-project": {
+        "title": "Top Project",
+        "unit": "Teams",
+        "desc": "The Top Project award honours outstanding project teams with business results beyond expectation, optimal operational efficiency and a dedicated working spirit. These are projects of high technical complexity, with strong resource and cost optimisation, proposing valuable ideas for clients, delivering exceptional profit and earning positive feedback from clients. Members strictly adhere to internal development standards throughout project delivery, setting a model of excellence and professionalism."
+      },
+      "top-project-leader": {
+        "title": "Top Project Leader",
+        "unit": "Individuals",
+        "desc": "The Top Project Leader award honours outstanding project managers — those who combine solid management capability, a powerful ability to inspire, and an “Aim High – Be Agile” mindset across every problem and context. Under their guidance, members not only overcome challenges together and reach their goals, but also keep the flame of enthusiasm and the Wasshoi spirit alive, growing into a finer — happier version of themselves."
+      },
+      "best-manager": {
+        "title": "Best Manager",
+        "unit": "Individuals",
+        "desc": "The Best Manager award honours exemplary leaders — those who have led their teams to results beyond expectation, with a remarkable impact on business performance and the sustainable growth of the organisation. Under their leadership, the team consistently conquers and masters every goal through multi-skilled capability, effective coordination, and an agile mindset for applying technology in the digital era. They inspire the team to become confident and full of energy, ready to embrace — and even lead — revolutionary change."
+      },
+      "signature-creator": {
+        "title": "Signature 2025 - Creator",
+        "unit": "Individual or team",
+        "desc": "The Signature award honours an individual or team that embodies the distinctive spirit Sun* aims for in each era.\n\nIn 2025, the Signature award honours the Creator — an individual or team with a proactive, sharp mindset, always seeing opportunity within challenge and pioneering in action. They are quick to sense problems, swiftly identify them and deliver practical solutions that bring clear value to the project, client or organisation. With a creative mindset and the distinctive “Creator” spirit of Sun*, they not only respond positively to change but also proactively create improvements, helping shape new standards for how Sunners create value."
+      },
+      "mvp": {
+        "title": "MVP (Most Valuable Person)",
+        "unit": "Individuals",
+        "desc": "The MVP award honours the most outstanding individual of the year — the representative face of the entire Sun* collective. They have demonstrated exceptional capability, enduring dedication, and far-reaching influence, leaving a strong mark on Sun*'s journey throughout the year.\n\nNot only standing out through performance and work results, they are also a source of inspiration that spreads — through their thinking, actions and positive influence on the collective. The MVP embodies all the qualities of an elite Sunner while carrying a great responsibility: to become the role model representing the people and the spirit of Sun*, helping lead the collective towards new heights."
+      }
+    }
+  },
+  "Rules": {
+    "title": "Rules",
+    "receiverHeading": "KUDOS RECIPIENT: HERO BADGE FOR POSITIVE INFLUENCES",
+    "receiverIntro": "Based on the number of teammates who send you Kudos, you will earn the corresponding Hero Badge, displayed directly next to your profile name.",
+    "newHero": {
+      "label": "New Hero",
+      "range": "1–4 people have sent you Kudos",
+      "blurb": "Your journey of spreading kindness begins — the first words of thanks and recognition have found their way to you."
+    },
+    "risingHero": {
+      "label": "Rising Hero",
+      "range": "5–9 people have sent you Kudos",
+      "blurb": "Your presence is growing in the hearts of your teammates through your kindness and dedication."
+    },
+    "superHero": {
+      "label": "Super Hero",
+      "range": "10–20 people have sent you Kudos",
+      "blurb": "You have become a trusted and beloved symbol — always ready to help and remembered by many teammates."
+    },
+    "legendHero": {
+      "label": "Legend Hero",
+      "range": "More than 20 people have sent you Kudos",
+      "blurb": "You have become a legend — someone who leaves an unforgettable mark on the team through your heart and actions."
+    },
+    "senderHeading": "KUDOS SENDER: COLLECT ALL 6 ICONS AND RECEIVE A MYSTERY GIFT",
+    "senderIntro": "Every Kudos you send will be posted on the system and receive ❤️ reactions from the Sunner community. For every 5 ❤️ reactions, you will unlock 1 Secret Box with a chance to receive one of SAA's 6 exclusive icons.",
+    "iconRevival": "REVIVAL",
+    "iconTouchOfLight": "TOUCH OF LIGHT",
+    "iconStayGold": "STAY GOLD",
+    "iconFlowToHorizon": "FLOW TO HORIZON",
+    "iconBeyondBoundary": "BEYOND THE BOUNDARY",
+    "iconRootFurther": "ROOT FURTHER",
+    "senderOutro": "Sunners who collect all 6 icons will receive a mystery gift from SAA 2025.",
+    "nationalHeading": "NATIONAL KUDOS",
+    "nationalBody": "The 5 Kudos that receive the most ❤️ reactions across all of Sun* will officially become National Kudos and be awarded a special gift from SAA 2025: Root Further.",
+    "close": "Close",
+    "writeKudos": "Write KUDOS",
+    "collapseMenu": "Close menu",
+    "openMenu": "Open menu"
+  },
+  "CreateKudos": {
+    "modalTitle": "Send thanks and recognition to your teammate",
+    "recipientLabel": "Recipient",
+    "recipientPlaceholder": "Search",
+    "recipientEmpty": "No Sunner found",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Give your teammate a title",
+    "titleHintExample": "E.g. The one who motivates me.",
+    "titleHintRole": "The title will be shown as your Kudos heading.",
+    "contentPlaceholder": "Share your thanks and recognition to your teammate here!",
+    "mentionHint": "You can \"@ + name\" to mention another colleague",
+    "hashtagLabel": "Hashtag",
+    "addHashtag": "Hashtag",
+    "hashtagMax": "Max 5",
+    "imageLabel": "Image",
+    "addImage": "Image",
+    "imageMax": "Max 5",
+    "anonymousLabel": "Send thanks and recognition anonymously",
+    "anonymousNamePlaceholder": "Display name when sending anonymously",
+    "cancel": "Cancel",
+    "submit": "Send",
+    "communityStandards": "Community standards",
+    "boldLabel": "Bold",
+    "italicLabel": "Italic",
+    "strikeLabel": "Strikethrough",
+    "numberedListLabel": "Numbered list",
+    "linkLabel": "Insert link",
+    "quoteLabel": "Quote",
+    "linkPrompt": "Enter URL",
+    "removeImage": "Remove image",
+    "removeHashtag": "Remove hashtag",
+    "errRequired": "This field is required",
+    "errHashtagMin": "At least 1 hashtag is required",
+    "errHashtagMax": "Maximum 5 hashtags",
+    "errImageMax": "Maximum 5 images",
+    "errImageType": "Invalid file type (JPG/PNG only)",
+    "errSubmit": "Failed to send Kudo. Please try again.",
+    "submitSuccess": "Kudo sent successfully!",
+    "linkModalTitle": "Add link",
+    "linkUrlPlaceholder": "https://...",
+    "linkTextPlaceholder": "Display text",
+    "linkNewTab": "Open in new tab",
+    "linkInsert": "Insert",
+    "linkContentLabel": "Content",
+    "linkUrlLabel": "URL",
+    "linkSave": "Save",
+    "anonymousNicknameLabel": "Anonymous nickname"
+  }
+}
