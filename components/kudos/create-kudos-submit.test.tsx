@@ -74,7 +74,7 @@ vi.mock("next/image", () => ({
   // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
   default: (props: Record<string, unknown>) => <img {...(props as object)} />,
 }));
-vi.mock("isomorphic-dompurify", () => ({ default: { sanitize: (html: string) => html } }));
+vi.mock("sanitize-html", () => ({ default: (html: string) => html }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: h.refresh }) }));
 vi.mock("sonner", () => ({ toast: { success: h.toastSuccess, error: h.toastError } }));
 vi.mock("@/lib/kudos/actions", () => ({

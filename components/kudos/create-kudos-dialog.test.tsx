@@ -20,12 +20,10 @@ vi.mock("next-intl", () => ({
   useTranslations: () => (key: string) => key,
 }));
 
-vi.mock("isomorphic-dompurify", () => ({
-  default: {
-    sanitize: (html: string) => {
-      // Strip <script> tags for test verification
-      return html.replace(/<script[^>]*>.*?<\/script>/gi, "");
-    },
+vi.mock("sanitize-html", () => ({
+  default: (html: string) => {
+    // Strip <script> tags for test verification
+    return html.replace(/<script[^>]*>.*?<\/script>/gi, "");
   },
 }));
 
